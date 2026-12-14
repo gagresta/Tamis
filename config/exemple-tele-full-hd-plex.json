@@ -1,7 +1,7 @@
 {
   "application": "tamis",
   "format": 1,
-  "exporte": "2026-12-14T12:00:00.000Z",
+  "exporte": "2026-12-14T16:00:00.000Z",
   "reglages": {
     "pause": false,
     "effet": "marquer",
@@ -134,7 +134,8 @@
           "VFI",
           "TRUEFRENCH",
           "FRENCH",
-          "VF2"
+          "VF2",
+          "VOF"
         ]
       },
       {
@@ -143,6 +144,9 @@
           "VO",
           "VOST",
           "VOSTFR",
+          "SUBFRENCH",
+          "STFR",
+          "VOA",
           "MULTi"
         ]
       }
