@@ -1,0 +1,146 @@
+# Tamis
+
+*[English version](README.en.md)*
+
+**Tamis** est une extension pour **Brave** et **Chrome** qui vous aide à choisir la bonne version
+d'un film ou d'une série dans une liste. Sur les sites que vous choisissez, elle **écarte** les
+lignes qui ne vous conviennent pas, **met en évidence le meilleur choix** pour votre écran, votre
+lecteur, vos langues et la place disponible, puis **classe** les lignes du meilleur au moins bon.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/page-sombre.webp">
+  <img src="static/aide/page-clair.webp" alt="Une liste de versions : le meilleur choix encadré en vert, une alternative en orange, les lignes écartées atténuées avec leur raison">
+</picture>
+
+- Gratuit, sans compte, sans publicité ; **aucune donnée ne quitte votre navigateur**.
+- N'agit que sur les sites que vous activez, rien ne tourne ailleurs.
+- En français et en anglais, thème clair et sombre, utilisable au clavier.
+
+## Installer
+
+Tamis n'est pas sur le Chrome Web Store : il s'installe en quelques clics depuis GitHub.
+
+1. Ouvrez la page [**Releases**](https://github.com/gagresta/tamis/releases/latest) et téléchargez
+   `tamis-<version>.zip`.
+2. Décompressez-le dans un dossier que vous garderez (Tamis le lit à chaque démarrage).
+3. Ouvrez `brave://extensions` ou `chrome://extensions` et activez le **Mode développeur**
+   (en haut à droite).
+4. Cliquez sur **Charger l'extension non empaquetée** et choisissez le dossier décompressé.
+5. Épinglez Tamis : icône puzzle de la barre d'outils, puis l'épingle à côté de Tamis.
+
+**Mettre à jour** : remplacez le contenu du dossier par la nouvelle version, puis cliquez sur
+**Recharger** sur la carte Tamis. Les réglages sont conservés.
+
+## Premiers pas
+
+À l'installation, un **assistant** pose quelques questions (votre télé, votre lecteur, votre son,
+vos langues, la taille des fichiers) et propose des réglages, que vous validez ou modifiez.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/assistant-sombre.webp">
+  <img src="static/aide/assistant-clair.webp" alt="L'assistant de configuration, étape par étape" width="640">
+</picture>
+
+Ensuite, sur la page d'un site de versions, cliquez sur l'icône de Tamis puis sur
+**Activer sur ce site**. Le navigateur demande l'accès à ce site une seule fois ; l'interrupteur
+à côté du nom du site l'éteint.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/fenetre-sombre.webp">
+  <img src="static/aide/fenetre-clair.webp" alt="La fenêtre de Tamis sur un site pas encore activé" width="320">
+</picture>
+
+## Ce que fait Tamis
+
+### Écarter les lignes qui ne vous conviennent pas
+
+Une ligne qui contient un **mot qui écarte** reçoit un liseré rouge, devient atténuée et affiche
+la raison (« Écarté : CAM »). Vous pouvez aussi choisir de la **cacher**. Un mot peut avoir des
+**exceptions** : « HDR, sauf 2160p, 4K, UHD » écarte le HDR seulement quand l'écran ne le lit pas.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/exceptions-sombre.webp">
+  <img src="static/aide/exceptions-clair.webp" alt="Un mot qui écarte et ses exceptions" width="640">
+</picture>
+
+Pour ajouter des mots sans les taper : **sélectionnez du texte** dans la page, **clic droit** →
+**Tamis** → **Écarter les lignes avec ces mots…** ou **Ajouter en mots bonus…**. Le texte est
+découpé aux points et aux espaces ; les doublons et les mots présents sur toutes les lignes sont
+signalés.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/clic-droit-sombre.webp">
+  <img src="static/aide/clic-droit-clair.webp" alt="La fenêtre de confirmation après un clic droit" width="640">
+</picture>
+
+### Désigner le meilleur choix
+
+Chaque ligne restante reçoit des points selon :
+
+| Critère | Points |
+| --- | --- |
+| Définition égale à celle de l'écran | 60 (au-dessus : 52 ; un cran en dessous : 35 ; deux : 15) |
+| Source | Remux ou disque 25, Blu-ray 22, WEB 18, BDRip 15, Light 14, WEBRip 12, HDTV 8, DVD 6, caméra 0 |
+| x265 / HEVC | +5 |
+| HDR (seulement avec un écran 4K) | +4 |
+| Vos langues, par rang | +18, +8, +4 |
+| Chaque mot bonus (trois au plus) | +6 |
+
+Puis Tamis retire des points selon l'écart à la **taille visée** : 100 Mo de plus ne coûtent
+presque rien, le double coûte autant que la moitié. Une ligne au-dessus de votre **taille
+maximum** n'est jamais choisie.
+
+En plus du **meilleur choix** (cadre vert), deux alternatives peuvent apparaître :
+**Le plus léger** (cadre bleu) et **Meilleure image** (cadre orange). Un clic sur un choix dans la
+fenêtre de Tamis fait défiler la page jusqu'à sa ligne.
+
+### Langues
+
+Classez jusqu'à **trois langues** parmi 24 (français de France, du Québec, de Belgique, version
+originale, anglais, allemand, espagnol…) ou créez la vôtre. Chaque langue est reconnue à ses
+mots (VFF, TRUEFRENCH, VOSTFR, GERMAN…), modifiables. « MULTi » (plusieurs pistes) est rangé dans
+« Version originale » ; ajoutez-le à votre langue si, sur vos sites, il l'inclut toujours.
+
+### Mots repérés
+
+La fenêtre de Tamis propose les **codifications** présentes sur la page et pas encore réglées
+(AC3, TrueHD, 10bit…) : un clic les range dans les mots qui écartent ou les mots bonus, ou les
+ignore pour de bon.
+
+### Sauvegarde
+
+Les réglages suivent votre compte du navigateur. **Exporter mes réglages** et **Importer un
+fichier** (en bas des réglages) permettent de les garder ou de les copier. Un exemple est fourni :
+[`config/exemple-tele-full-hd-plex.json`](config/exemple-tele-full-hd-plex.json) (télé Full HD sans
+HDR, Plex sur Chromecast, peu de place).
+
+Le **mode d'emploi** complet, illustré, est dans l'extension : fenêtre de Tamis → **Mode d'emploi**.
+
+## Vie privée
+
+- Tamis ne lit que le texte des pages des sites que vous avez activés, et seulement pour les marquer.
+- Rien n'est envoyé nulle part : pas de serveur, pas de statistiques, pas de publicité.
+- L'accès à un site se rend quand vous le désactivez.
+
+## Limites connues
+
+- Une **ligne** est un élément répété qui affiche une taille (Go, Mo…) : une liste sans tailles
+  n'est pas analysée.
+- Tamis ne lit que le **texte affiché** : un format non écrit dans le nom ne peut pas être reconnu.
+- Un seul meilleur choix par page, même si elle affiche plusieurs listes.
+- Le classement ne change que l'affichage : au clavier, l'ordre reste celui du site ; un tableau
+  HTML classique n'est pas classé.
+- Le navigateur limite chaque liste de mots à environ une centaine d'entrées (stockage synchronisé).
+
+## Contribuer
+
+Les propositions sont les bienvenues, dans le cadre décrit par [CONTRIBUTING.md](CONTRIBUTING.md) :
+une modification à la fois, tests et contrôle automatique au vert, textes en français et en anglais.
+Projet tenu sur du temps libre : les propositions sont examinées sans délai garanti.
+
+## Licence
+
+Copyright 2026 Tanlong. Publié sous la [PolyForm Strict License 1.0.0](LICENSE.md) :
+**usage gratuit à des fins non commerciales**. La modification, la redistribution et tout usage
+commercial ne sont pas autorisés, sauf pour proposer une modification à ce dépôt (voir
+[CONTRIBUTING.md](CONTRIBUTING.md)).

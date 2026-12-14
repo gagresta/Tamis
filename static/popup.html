@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title data-i18n="nom"></title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="entete">
+      <h1><img src="icons/icone-32.png" alt="" width="20" height="20"> <span data-i18n="nom"></span></h1>
+      <button type="button" id="pause" class="interrupteur" role="switch" aria-checked="false">
+        <span data-i18n="pause"></span><span class="piste" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section class="site" aria-labelledby="site-nom">
+      <div class="site-tete">
+        <div>
+          <p id="site-nom" class="hote"></p>
+          <p id="site-etat" class="etat"></p>
+        </div>
+        <button type="button" id="desactiver" class="interrupteur" role="switch" aria-checked="true" data-i18n-aria-label="interrupteurSite" hidden><span class="piste" aria-hidden="true"></span></button>
+      </div>
+      <div id="site-resume" class="resume" role="status"></div>
+      <button type="button" id="activer" class="principal" hidden data-i18n="activerSite"></button>
+      <p id="site-erreur" class="erreur" role="alert"></p>
+    </section>
+
+    <section id="reperes" class="reperes" aria-labelledby="t-reperes" hidden>
+      <h2 id="t-reperes" tabindex="-1" data-i18n="reperesTitre"></h2>
+      <p class="aide" data-i18n="reperesAide"></p>
+      <ul id="liste-reperes"></ul>
+      <button type="button" id="plus-reperes" class="discret" aria-controls="liste-reperes" hidden></button>
+    </section>
+
+    <fieldset class="effet">
+      <legend data-i18n="effet"></legend>
+      <div class="segments">
+        <label><input type="radio" name="effet" value="marquer"><span data-i18n="effet_marquer"></span></label>
+        <label><input type="radio" name="effet" value="cacher"><span data-i18n="effet_cacher"></span></label>
+      </div>
+    </fieldset>
+
+    <nav class="liens" data-i18n-aria-label="onglets">
+      <button type="button" class="discret" data-page="reglages" data-i18n="ongletReglages"></button>
+      <button type="button" class="discret" data-page="assistant" data-i18n="ongletAssistant"></button>
+      <button type="button" class="discret" data-page="aide" data-i18n="ongletAide"></button>
+    </nav>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

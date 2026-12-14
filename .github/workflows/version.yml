@@ -1,0 +1,33 @@
+# Version compilée (14/12/2026) : à chaque étiquette vX.Y.Z, l'extension est vérifiée,
+# construite et jointe à la page « Releases ». Le .zip correspond exactement au code publié.
+name: Version
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@10.18.2
+      - run: pnpm install --frozen-lockfile
+      - name: L'étiquette correspond au numéro de package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: pnpm check
+      - name: Archive de l'extension
+        run: cd dist && zip -r -q "../tamis-${GITHUB_REF_NAME#v}.zip" .
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "tamis-${GITHUB_REF_NAME#v}.zip" \
+            --title "Tamis ${GITHUB_REF_NAME#v}" --notes-file .github/notes-version.md

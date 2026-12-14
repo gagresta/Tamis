@@ -1,0 +1,48 @@
+body { width: 320px; }
+main { padding: 1rem; display: flex; flex-direction: column; gap: .9rem; }
+.entete { display: flex; align-items: center; justify-content: space-between; }
+.entete h1 { display: flex; align-items: center; gap: .45rem; font-size: 1.15rem; }
+.site { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.site p { margin: 0; }
+/* Interrupteur du site en tête de carte (14/12/2026) : l'état et l'action au même endroit,
+   loin des choix où l'on clique souvent. */
+.site-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.site-tete > div { min-width: 0; }
+.hote { font-weight: 700; overflow-wrap: anywhere; }
+.etat { color: var(--doux); font-size: .9375rem; }
+.etat.actif { color: var(--vert); font-weight: 600; }
+.resume { display: flex; flex-direction: column; gap: .6rem; font-size: .9375rem; }
+.chiffres { display: flex; gap: 1.5rem; margin: 0; }
+.chiffres div { display: flex; flex-direction: column; }
+.chiffres dd { margin: 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.chiffres dt { color: var(--doux); font-size: .8125rem; }
+.choix-page { display: flex; flex-direction: column; gap: .5rem; padding-top: .55rem; border-top: 1px solid var(--bord); }
+.choix { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; margin: 0 -.5rem; padding: .35rem .5rem; border: 0; border-radius: 8px; background: none; color: var(--texte); text-align: left; font: inherit; cursor: pointer; }
+.choix:hover { background: var(--survol); }
+.choix > span:last-child::after { content: " →"; color: var(--doux); }
+.choix .libelle { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; font-size: .8125rem; }
+.choix.meilleur .libelle { color: var(--vert); }
+.choix.leger .libelle { color: var(--bleu); }
+.choix.image .libelle { color: var(--brun); }
+
+/* Mots repérés (14/12/2026) : grille à colonnes fixes, rien ne dépasse du cadre. */
+.reperes { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .85rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.reperes h2 { margin: 0; font-size: .9375rem; }
+.reperes .aide { margin: 0; color: var(--doux); font-size: .8125rem; }
+.reperes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+.reperes li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 32px; align-items: center; gap: .35rem; }
+.reperes .mot { display: flex; flex-direction: column; min-width: 0; }
+.reperes code { font: 600 .9375rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reperes small { color: var(--doux); font-size: .8125rem; }
+.reperes li button { min-height: 32px; padding: 0 .55rem; font-size: .8125rem; border-radius: 8px; }
+.reperes .ecarter { color: var(--rouge); }
+.reperes .bonus { color: var(--vert); }
+.reperes .ignorer { width: 32px; padding: 0; display: grid; place-items: center; color: var(--doux); }
+#plus-reperes { align-self: flex-start; font-size: .8125rem; color: var(--marque-texte); padding: 0; min-height: 32px; }
+.resume:empty, .erreur:empty { display: none; }
+.effet { border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.effet legend { float: left; font-weight: 600; }
+.liens { display: flex; justify-content: space-between; border-top: 1px solid var(--bord); padding-top: .5rem; margin-top: -.25rem; }
+/* Sans retour à la ligne (14/12/2026) : « Mode d’emploi » se coupait en deux à 16 px. */
+.liens button { padding: 0 .35rem; font-size: .9375rem; color: var(--doux); white-space: nowrap; }
+.liens button:hover { color: var(--texte); }

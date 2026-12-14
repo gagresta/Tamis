@@ -1,0 +1,150 @@
+{
+  "application": "tamis",
+  "format": 1,
+  "exporte": "2026-12-14T12:00:00.000Z",
+  "reglages": {
+    "pause": false,
+    "effet": "marquer",
+    "trier": true,
+    "sites": [],
+    "bloques": [
+      {
+        "mot": "CAM",
+        "sauf": []
+      },
+      {
+        "mot": "HDCAM",
+        "sauf": []
+      },
+      {
+        "mot": "TS",
+        "sauf": []
+      },
+      {
+        "mot": "TELESYNC",
+        "sauf": []
+      },
+      {
+        "mot": "TC",
+        "sauf": []
+      },
+      {
+        "mot": "HDR",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "HDR10",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "HDR10Plus",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "DV",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "DoVi",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "Dolby Vision",
+        "sauf": [
+          "2160p",
+          "2160",
+          "4K",
+          "UHD",
+          "UHDLight",
+          "4KLight"
+        ]
+      },
+      {
+        "mot": "AV1",
+        "sauf": []
+      },
+      {
+        "mot": "ISO",
+        "sauf": []
+      },
+      {
+        "mot": "BDMV",
+        "sauf": []
+      },
+      {
+        "mot": "COMPLETE BLURAY",
+        "sauf": []
+      },
+      {
+        "mot": "FULL BLURAY",
+        "sauf": []
+      }
+    ],
+    "preferes": [],
+    "separateurs": [
+      ".",
+      " "
+    ],
+    "ecran": "1080",
+    "priorite": "taille",
+    "tailleIdeale": 3.6,
+    "tailleMax": 10,
+    "ignores": [],
+    "langues": [
+      {
+        "id": "fr-fr",
+        "mots": [
+          "VFF",
+          "VFI",
+          "TRUEFRENCH",
+          "FRENCH",
+          "VF2"
+        ]
+      },
+      {
+        "id": "vo",
+        "mots": [
+          "VO",
+          "VOST",
+          "VOSTFR",
+          "MULTi"
+        ]
+      }
+    ]
+  }
+}

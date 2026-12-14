@@ -1,0 +1,24 @@
+# Contrôle de chaque proposition et de chaque envoi (14/12/2026) : une modification qui ne
+# passe pas types, lint, tests et construction ne peut pas être acceptée.
+name: Contrôle
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@10.18.2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check

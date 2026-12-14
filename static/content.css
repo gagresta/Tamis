@@ -1,0 +1,56 @@
+/* Tamis — styles posés sur les pages des sites activés. !important : le site ne doit pas les annuler. */
+
+/* Ligne écartée (14/12/2026) : liseré et fond rouges, contenu atténué, raison en étiquette.
+   Le trait sur le texte le rendait illisible. Ombre intérieure plutôt que bordure : rien ne bouge. */
+.tamis-ecarte {
+  box-shadow: inset 4px 0 0 #dc2626 !important;
+  background-color: rgb(220 38 38 / .10) !important;
+}
+.tamis-ecarte > :not(.tamis-badge),
+tr.tamis-ecarte > td > :not(.tamis-badge) { opacity: .6 !important; }
+tr.tamis-ecarte > td > .tamis-badge { opacity: 1 !important; }
+.tamis-cache { display: none !important; }
+
+.tamis-meilleur {
+  outline: 3px solid #16a34a !important;
+  outline-offset: -3px !important;
+  background-color: rgb(22 163 74 / .16) !important;
+}
+.tamis-relatif { position: relative !important; }
+/* Alternatives (14/12/2026) : cadre de leur couleur sur toute la ligne, sinon on peut se tromper
+   de bouton à droite d'un grand tableau. Plus fin que le vert : le meilleur choix reste devant. */
+.tamis-leger, .tamis-image { outline-offset: -2px !important; }
+.tamis-leger { outline: 2px solid #0284c7 !important; background-color: rgb(2 132 199 / .12) !important; }
+.tamis-image { outline: 2px solid #d97706 !important; background-color: rgb(217 119 6 / .12) !important; }
+/* Ligne montrée depuis la fenêtre : un halo qui s'éteint, sans bouger la page. */
+@keyframes tamis-repere { from { box-shadow: 0 0 0 6px rgb(234 88 12 / .7); } to { box-shadow: 0 0 0 6px rgb(234 88 12 / 0); } }
+.tamis-repere { animation: tamis-repere 1.5s ease-out 1 !important; }
+@media (prefers-reduced-motion: reduce) { .tamis-repere { animation: none !important; box-shadow: 0 0 0 6px rgb(234 88 12 / .7) !important; } }
+/* Classement : l'ordre d'affichage passe par la propriété order, le contenu du site ne bouge pas. */
+.tamis-trie { display: flex !important; flex-direction: column !important; }
+
+.tamis-pastille, .tamis-raison {
+  position: absolute !important; top: -.7em !important; z-index: 2147483000 !important;
+  display: inline-block !important; padding: .05em .7em !important; border-radius: 999px !important;
+  color: #fff !important; text-decoration: none !important; opacity: 1 !important;
+  font: 600 11px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; white-space: nowrap !important;
+  pointer-events: auto !important;
+}
+.tamis-pastille { left: .75em !important; background: #15803d !important; cursor: help !important; }
+/* Alternatives (14/12/2026) : pastille seule, sans cadre, pour que le meilleur choix reste unique.
+   Blanc sur ces fonds : 5,9:1 (bleu) et 5,0:1 (brun), mesurés. */
+.tamis-alt-leger { background: #0369a1 !important; }
+.tamis-alt-image { background: #b45309 !important; }
+.tamis-pastille svg { display: inline-block !important; width: 11px !important; height: 11px !important; margin: 0 .3em -.1em 0 !important; vertical-align: baseline !important; }
+.tamis-raison { right: .75em !important; background: #991b1b !important; }
+/* Largeur commune (14/12/2026) : toutes les étiquettes commencent au même endroit ;
+   une raison trop longue finit par « … », le texte entier reste au survol. */
+.tamis-raison {
+  box-sizing: border-box !important; width: 12em !important; text-align: left !important;
+  overflow: hidden !important; text-overflow: ellipsis !important;
+}
+.tamis-lourd { background: #44403c !important; }
+.tamis-lecteur {
+  position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
+  clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important;
+}

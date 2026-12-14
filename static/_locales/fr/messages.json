@@ -1,0 +1,905 @@
+{
+  "nom": {
+    "message": "Tamis"
+  },
+  "description": {
+    "message": "Écarte les lignes indésirables d'une liste de fichiers et met en évidence le meilleur choix selon le format et la taille."
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "activerSite": {
+    "message": "Activer sur ce site"
+  },
+  "effet": {
+    "message": "Effet"
+  },
+  "effet_cacher": {
+    "message": "Cacher"
+  },
+  "pageNonPrise": {
+    "message": "Page non prise en charge"
+  },
+  "pageNonPriseAide": {
+    "message": "Tamis agit seulement sur les sites web (http et https)."
+  },
+  "inactifSite": {
+    "message": "Tamis est éteint sur ce site."
+  },
+  "actifSite": {
+    "message": "Actif sur ce site"
+  },
+  "enPause": {
+    "message": "En pause : rien n’est écarté."
+  },
+  "resumeAucunMeilleur": {
+    "message": "Aucun meilleur choix."
+  },
+  "resumeAucuneLigne": {
+    "message": "Aucune ligne avec une taille repérée sur cette page."
+  },
+  "erreurEnregistrement": {
+    "message": "L’enregistrement a échoué. Réessayez."
+  },
+  "accesRefuse": {
+    "message": "Accès refusé : Tamis ne peut pas agir sur ce site sans votre accord."
+  },
+  "rechargerPage": {
+    "message": "Site activé. Rechargez la page pour l’analyser."
+  },
+  "menu_bloques": {
+    "message": "Écarter les lignes avec ces mots…"
+  },
+  "menu_preferes": {
+    "message": "Ajouter en mots bonus…"
+  },
+  "meilleurChoix": {
+    "message": "Meilleur choix"
+  },
+  "explication": {
+    "message": "$1, taille visée $2."
+  },
+  "explicationBonus": {
+    "message": "Bonus : $1."
+  },
+  "barreMots": {
+    "message": "Écarté : $1"
+  },
+  "source_disque": {
+    "message": "Disque complet"
+  },
+  "source_remux": {
+    "message": "Remux"
+  },
+  "source_light": {
+    "message": "Light"
+  },
+  "source_bdrip": {
+    "message": "BDRip"
+  },
+  "source_bluray": {
+    "message": "Blu-ray"
+  },
+  "source_webrip": {
+    "message": "WEBRip"
+  },
+  "source_web": {
+    "message": "WEB"
+  },
+  "source_hdtv": {
+    "message": "HDTV"
+  },
+  "source_dvd": {
+    "message": "DVD"
+  },
+  "source_cam": {
+    "message": "Caméra en salle"
+  },
+  "formatInconnu": {
+    "message": "format inconnu"
+  },
+  "tailleGo": {
+    "message": "$1 Go"
+  },
+  "confTitre_bloques": {
+    "message": "Écarter les lignes avec ces mots"
+  },
+  "confTitre_preferes": {
+    "message": "Ajouter en mots bonus"
+  },
+  "confAide_bloques": {
+    "message": "Cochez les mots qui doivent écarter une ligne."
+  },
+  "confAide_preferes": {
+    "message": "Cochez les mots qui donnent des points en plus."
+  },
+  "confAucunMot": {
+    "message": "Aucun mot à ajouter dans cette sélection."
+  },
+  "confEtat_present_bloques": {
+    "message": "déjà présent"
+  },
+  "confEtat_present_preferes": {
+    "message": "déjà présent"
+  },
+  "confEtat_autreListe_bloques": {
+    "message": "dans les mots bonus, sera déplacé"
+  },
+  "confEtat_autreListe_preferes": {
+    "message": "dans les mots qui écartent, sera déplacé"
+  },
+  "confEtat_partout_bloques": {
+    "message": "écarterait toutes les lignes"
+  },
+  "confEtat_partout_preferes": {
+    "message": "sur toutes les lignes"
+  },
+  "confRienCoche": {
+    "message": "Cochez au moins un mot."
+  },
+  "annuler": {
+    "message": "Annuler"
+  },
+  "ajouter": {
+    "message": "Ajouter"
+  },
+  "limiteMots": {
+    "message": "Liste pleine : $1 mots au maximum. Retirez-en d’abord."
+  },
+  "titreReglages": {
+    "message": "Réglages de Tamis"
+  },
+  "sites": {
+    "message": "Sites"
+  },
+  "sitesAide": {
+    "message": "Tamis n’agit que sur ces sites et leurs sous-domaines. Le plus simple : le bouton « Activer sur ce site » de la fenêtre de Tamis."
+  },
+  "ajouterSite": {
+    "message": "Ajouter un site"
+  },
+  "exempleSite": {
+    "message": "exemple.com"
+  },
+  "barrerTitre": {
+    "message": "Lignes à écarter"
+  },
+  "motsBloques": {
+    "message": "Mots qui écartent la ligne"
+  },
+  "motsBloquesAide": {
+    "message": "Mot entier, sans tenir compte des majuscules ni des accents : « TS » n’écarte pas « TSA ». Cliquez sur un mot pour lui donner des exceptions."
+  },
+  "ajouterMot": {
+    "message": "Ajouter un mot"
+  },
+  "exempleMot": {
+    "message": "CAM"
+  },
+  "meilleurTitre": {
+    "message": "Meilleur choix"
+  },
+  "meilleurAide": {
+    "message": "Parmi les lignes non écartées, Tamis met en vert celle qui convient le mieux : définition, source, codec et mots bonus donnent des points, l’écart à la taille visée en retire."
+  },
+  "ecran": {
+    "message": "Mon écran"
+  },
+  "ecran_2160": {
+    "message": "Télé 4K"
+  },
+  "ecran_1080": {
+    "message": "Full HD"
+  },
+  "ecran_720": {
+    "message": "Petit écran"
+  },
+  "priorite": {
+    "message": "Ce qui compte le plus"
+  },
+  "priorite_taille": {
+    "message": "Peu de place"
+  },
+  "priorite_equilibre": {
+    "message": "Équilibre"
+  },
+  "priorite_qualite": {
+    "message": "Qualité"
+  },
+  "tailleIdeale": {
+    "message": "Taille visée (Go)"
+  },
+  "tailleIdealeAide": {
+    "message": "Conseillé pour votre écran et votre priorité : $1. Changer d’écran ou de priorité reprend ce conseil."
+  },
+  "tailleMax": {
+    "message": "Taille maximum (Go)"
+  },
+  "tailleMaxAide": {
+    "message": "Au-delà de cette taille, une ligne n’est jamais proposée comme meilleur choix. Laissez vide pour ne fixer aucune limite."
+  },
+  "tailleInvalide": {
+    "message": "Entrez un nombre entre 0 et $1, par exemple 6 ou 6,5. Vide : aucune valeur."
+  },
+  "motsBonus": {
+    "message": "Mots bonus"
+  },
+  "motsBonusAide": {
+    "message": "Chaque mot bonus présent ajoute des points, sans forcer le choix. Un mot n’est que dans une liste : l’ajouter ici le retire des mots qui écartent."
+  },
+  "exempleBonus": {
+    "message": "x265"
+  },
+  "separateurs": {
+    "message": "Séparateurs"
+  },
+  "separateursAide": {
+    "message": "Quand vous ajoutez plusieurs mots d’un coup (clic droit sur une sélection, ou saisie), Tamis coupe le texte à ces caractères. Exemple : « MULTi.VFF.1080p.WEB-DL » donne MULTi, VFF, 1080p et WEB-DL. Ajoutez « _ » si vos sites écrivent « MULTi_VFF_1080p ». Un seul caractère, ni lettre ni chiffre."
+  },
+  "ajouterSeparateur": {
+    "message": "Ajouter un séparateur"
+  },
+  "exempleSeparateur": {
+    "message": "_"
+  },
+  "espace": {
+    "message": "espace"
+  },
+  "enregistre": {
+    "message": "Enregistré"
+  },
+  "vide_sites": {
+    "message": "Aucun site : Tamis n’agit nulle part."
+  },
+  "vide_bloques": {
+    "message": "Aucun mot."
+  },
+  "vide_preferes": {
+    "message": "Aucun mot bonus."
+  },
+  "vide_separateurs": {
+    "message": "Aucun séparateur."
+  },
+  "retirer": {
+    "message": "Retirer $1"
+  },
+  "champVide": {
+    "message": "Le champ est vide."
+  },
+  "siteInvalide": {
+    "message": "Adresse de site invalide. Exemple : exemple.com"
+  },
+  "siteDejaPresent": {
+    "message": "Ce site est déjà dans la liste."
+  },
+  "limiteSites": {
+    "message": "$1 sites au maximum."
+  },
+  "motInvalide": {
+    "message": "Aucun mot valable (pas de chiffres seuls, $1 caractères au plus)."
+  },
+  "motDejaPresent": {
+    "message": "Déjà dans la liste."
+  },
+  "separateurInvalide": {
+    "message": "Un seul caractère, ni lettre ni chiffre."
+  },
+  "separateurDejaPresent": {
+    "message": "Ce séparateur est déjà dans la liste."
+  },
+  "separateurDernier": {
+    "message": "Il faut garder au moins un séparateur."
+  },
+  "limiteSeparateurs": {
+    "message": "$1 séparateurs au maximum."
+  },
+  "sauvegarde": {
+    "message": "Sauvegarde"
+  },
+  "sauvegardeAide": {
+    "message": "Enregistrez vos réglages dans un fichier pour les garder ou les reprendre sur un autre navigateur."
+  },
+  "exporter": {
+    "message": "Exporter mes réglages"
+  },
+  "importer": {
+    "message": "Importer un fichier"
+  },
+  "exporte": {
+    "message": "Réglages exportés dans vos téléchargements"
+  },
+  "importTitre": {
+    "message": "Importer ces réglages ?"
+  },
+  "importResume": {
+    "message": "Le fichier contient $1 sites, $2 mots qui écartent et $3 mots bonus."
+  },
+  "importAvertissement": {
+    "message": "Vos réglages actuels seront remplacés. Vos sites sont conservés ; ceux du fichier s’y ajoutent et le navigateur vous demandera l’accès."
+  },
+  "importRemplacer": {
+    "message": "Remplacer mes réglages"
+  },
+  "importTermine": {
+    "message": "Réglages importés"
+  },
+  "importSansSites": {
+    "message": "Réglages importés, sans les nouveaux sites : l’accès a été refusé."
+  },
+  "importErreur_taille": {
+    "message": "Fichier trop gros : ce n’est pas un fichier de réglages Tamis."
+  },
+  "importErreur_json": {
+    "message": "Fichier illisible : ce n’est pas un fichier de réglages Tamis."
+  },
+  "importErreur_format": {
+    "message": "Ce fichier ne vient pas de Tamis."
+  },
+  "importErreur_version": {
+    "message": "Fichier créé par une version plus récente de Tamis : mettez Tamis à jour."
+  },
+  "importErreur_lecture": {
+    "message": "Le fichier n’a pas pu être lu."
+  },
+  "effet_marquer": {
+    "message": "Marquer"
+  },
+  "trier": {
+    "message": "Classer les lignes du meilleur au moins bon"
+  },
+  "trierAide": {
+    "message": "Le meilleur choix passe en tête, les lignes trop lourdes puis les lignes écartées à la fin. Seul l’affichage change : l’ordre au clavier reste celui du site, et un tableau HTML n’est pas classé."
+  },
+  "tropLourd": {
+    "message": "Plus de $1"
+  },
+  "saufListe": {
+    "message": "sauf $1"
+  },
+  "modifierExceptions": {
+    "message": "Exceptions de « $1 »"
+  },
+  "exceptionsTitre": {
+    "message": "« $1 » écarte la ligne, sauf si elle contient :"
+  },
+  "exceptionsAide": {
+    "message": "Exemple : HDR sauf 2160p, 4K, UHD écarte le HDR seulement quand la ligne n’est pas en 4K."
+  },
+  "ajouterException": {
+    "message": "Ajouter une exception"
+  },
+  "exempleException": {
+    "message": "2160p"
+  },
+  "fermer": {
+    "message": "Fermer"
+  },
+  "vide_exceptions": {
+    "message": "Aucune exception : le mot écarte toujours la ligne."
+  },
+  "limiteExceptions": {
+    "message": "$1 exceptions au maximum par mot."
+  },
+  "stockagePlein": {
+    "message": "Plus de place pour cette liste (8 Ko par liste dans le navigateur) : retirez des mots ou des exceptions."
+  },
+  "onglets": {
+    "message": "Sections des réglages"
+  },
+  "ongletReglages": {
+    "message": "Réglages"
+  },
+  "ongletAssistant": {
+    "message": "Assistant"
+  },
+  "ongletAide": {
+    "message": "Mode d’emploi"
+  },
+  "assistantTitre": {
+    "message": "Assistant de configuration"
+  },
+  "assistantAide": {
+    "message": "Quelques questions sur votre équipement, puis Tamis propose des réglages à valider."
+  },
+  "manuel_activer": {
+    "message": "1. Activer Tamis sur un site"
+  },
+  "manuel_activer_1": {
+    "message": "Tamis n’agit sur aucun site tant que vous ne l’avez pas activé."
+  },
+  "manuel_activer_2": {
+    "message": "Sur le site, cliquez sur l’icône de Tamis puis sur « Activer sur ce site », et acceptez l’accès demandé par le navigateur. Les sous-domaines sont compris."
+  },
+  "manuel_activer_3": {
+    "message": "L’interrupteur à droite du nom du site l’éteint : le site est retiré et l’accès rendu. L’onglet Réglages liste tous vos sites."
+  },
+  "manuel_lire": {
+    "message": "2. Lire une page"
+  },
+  "manuel_lire_1": {
+    "message": "Tamis repère seul les lignes d’une liste grâce à la taille affichée (Go, Mo…)."
+  },
+  "manuel_lire_2": {
+    "message": "Cadre vert épais et pastille « ★ Meilleur choix » : la ligne qui convient le mieux. Cadre bleu « Le plus léger » et cadre orange « Meilleure image » : deux alternatives, montrées seulement si elles sont plus légères ou plus belles. Survolez une pastille pour savoir pourquoi."
+  },
+  "manuel_lire_3": {
+    "message": "Liseré rouge, ligne atténuée et étiquette rouge : ligne écartée, l’étiquette donne la raison. Étiquette grise « Plus de … Go » : ligne trop lourde, jamais choisie."
+  },
+  "manuel_lire_4": {
+    "message": "Les lignes sont classées : meilleur choix en tête, puis ses alternatives, puis du mieux au moins bon, lignes trop lourdes puis écartées à la fin."
+  },
+  "manuel_mots": {
+    "message": "3. Mots qui écartent et mots bonus"
+  },
+  "manuel_mots_1": {
+    "message": "Un mot qui écarte retire la ligne du choix (exemple : CAM). Un mot bonus ajoute des points sans forcer le choix (exemple : VFF)."
+  },
+  "manuel_mots_2": {
+    "message": "Cliquez sur un mot qui écarte pour lui donner des exceptions : « HDR sauf 2160p, 4K, UHD » écarte le HDR seulement quand la ligne n’est pas en 4K. Après l’ajout d’un mot, son panneau d’exceptions s’ouvre tout seul ; Échap ou Fermer s’il n’en faut pas."
+  },
+  "manuel_mots_3": {
+    "message": "Un mot n’est que dans une liste, et une ligne qui contient un mot qui écarte est écartée même si elle a des mots bonus. La comparaison ignore majuscules et accents, sur des mots entiers."
+  },
+  "manuel_clic": {
+    "message": "4. Ajouter des mots d’un clic droit"
+  },
+  "manuel_clic_1": {
+    "message": "Sélectionnez du texte sur la page, clic droit, « Tamis », puis « Écarter les lignes avec ces mots… » ou « Ajouter en mots bonus… »."
+  },
+  "manuel_clic_2": {
+    "message": "Le texte est coupé aux séparateurs choisis (au départ le point et l’espace) : WEB-DL reste un seul mot."
+  },
+  "manuel_clic_3": {
+    "message": "La fenêtre de confirmation grise les mots déjà présents, signale ceux qui changeront de liste et décoche ceux qui écarteraient toutes les lignes."
+  },
+  "manuel_meilleur": {
+    "message": "5. Comment le meilleur choix est calculé"
+  },
+  "manuel_meilleur_1": {
+    "message": "Définition : la plus de points quand elle égale votre écran ; au-dessus un peu moins (place perdue), en dessous bien moins."
+  },
+  "manuel_meilleur_2": {
+    "message": "Source : disque ou Remux, puis Blu-ray, WEB, BDRip, HDLight, WEBRip, HDTV, DVD. Bonus pour x265 (meilleure image à taille égale), pour le HDR avec un écran 4K, pour vos langues selon leur rang (18, 8 puis 4 points) et pour chaque mot bonus (trois au plus)."
+  },
+  "manuel_meilleur_3": {
+    "message": "Puis des points sont retirés selon l’écart à la taille visée, en proportion : 100 Mo de plus coûtent presque rien, le double ou la moitié coûte beaucoup."
+  },
+  "manuel_meilleur_4": {
+    "message": "La taille visée dépend de l’écran et de « Ce qui compte le plus » (peu de place, équilibre, qualité) ; vous pouvez la changer, et elle reprend le conseil quand l’écran ou la priorité change. À égalité, le plus petit fichier gagne."
+  },
+  "manuel_assistant": {
+    "message": "6. L’assistant"
+  },
+  "manuel_assistant_1": {
+    "message": "Il pose quelques questions sur votre écran, votre lecteur, votre son, vos langues (jusqu’à trois, classées) et la taille des fichiers, puis montre les réglages proposés avant de les appliquer."
+  },
+  "manuel_assistant_2": {
+    "message": "Ce qu’il déduit reste modifiable : aucune liste de matériel n’est complète. Chaque case est expliquée en une phrase, et une valeur non vérifiée est marquée « à vérifier »."
+  },
+  "manuel_sauvegarde": {
+    "message": "7. Sauvegarder ses réglages"
+  },
+  "manuel_sauvegarde_1": {
+    "message": "Réglages → Sauvegarde : « Exporter » crée un fichier, « Importer » le relit après confirmation."
+  },
+  "manuel_sauvegarde_2": {
+    "message": "L’import remplace tout sauf les sites : ceux déjà activés restent, ceux du fichier s’y ajoutent après votre accord. Vos réglages suivent aussi votre compte du navigateur."
+  },
+  "manuel_limites": {
+    "message": "8. Limites connues"
+  },
+  "manuel_limites_1": {
+    "message": "Tamis ne lit que le texte affiché : un format qui n’est pas écrit ne peut pas être reconnu."
+  },
+  "manuel_limites_2": {
+    "message": "Un seul meilleur choix (et ses deux alternatives) par page, même si elle affiche plusieurs listes."
+  },
+  "manuel_limites_3": {
+    "message": "Le classement ne change que l’affichage : l’ordre au clavier reste celui du site, chaque bloc de la page est classé à part, et un tableau HTML n’est pas classé."
+  },
+  "manuel_limites_4": {
+    "message": "Le navigateur limite chaque liste à 8 Ko : environ une centaine de mots, moins s’ils ont beaucoup d’exceptions."
+  },
+  "assistantApplique": {
+    "message": "Réglages de l’assistant appliqués."
+  },
+  "etape_ecran": {
+    "message": "Votre écran"
+  },
+  "etape_lecteur": {
+    "message": "Votre lecteur"
+  },
+  "etape_son": {
+    "message": "Votre son"
+  },
+  "etape_langue": {
+    "message": "Votre langue"
+  },
+  "etape_place": {
+    "message": "Taille des fichiers"
+  },
+  "etape_resume": {
+    "message": "Résumé"
+  },
+  "aMarque": {
+    "message": "Marque de la télé"
+  },
+  "aAnnee": {
+    "message": "Année du modèle"
+  },
+  "avantAnnee": {
+    "message": "Avant $1"
+  },
+  "aDefinition": {
+    "message": "Définition de l’écran"
+  },
+  "aLogiciel": {
+    "message": "Logiciel de lecture"
+  },
+  "aAppareil": {
+    "message": "Appareil branché à la télé"
+  },
+  "autreMarque": {
+    "message": "Autre marque"
+  },
+  "autreLogiciel": {
+    "message": "Autre logiciel"
+  },
+  "autreAppareil": {
+    "message": "Autre appareil"
+  },
+  "appareilTele": {
+    "message": "L’appli de la télé elle-même"
+  },
+  "aucuneLimite": {
+    "message": "Aucune limite"
+  },
+  "deduitTitre": {
+    "message": "Ce que votre équipement sait lire (corrigez si besoin) :"
+  },
+  "cap_ecranHdr": {
+    "message": "L’écran affiche le HDR10"
+  },
+  "cap_ecranDv": {
+    "message": "L’écran affiche le Dolby Vision"
+  },
+  "cap_lecteurHdr": {
+    "message": "Le lecteur lit le HDR10"
+  },
+  "cap_lecteurDv": {
+    "message": "Le lecteur lit le Dolby Vision"
+  },
+  "cap_av1": {
+    "message": "Le lecteur lit l’AV1"
+  },
+  "cap_iso": {
+    "message": "Le lecteur ouvre les images de disque (ISO, BDMV)"
+  },
+  "cap_ac3": {
+    "message": "Son Dolby Digital (AC3)"
+  },
+  "cap_eac3": {
+    "message": "Son Dolby Digital Plus (E-AC3)"
+  },
+  "cap_dts": {
+    "message": "Son DTS"
+  },
+  "cap_truehd": {
+    "message": "Son Dolby TrueHD"
+  },
+  "aVerifier": {
+    "message": "à vérifier"
+  },
+  "corrige": {
+    "message": "corrigé"
+  },
+  "conversionOui": {
+    "message": "$1 convertit ce que l’appareil ne lit pas, mais convertir la vidéo fatigue le serveur et abîme l’image : Tamis écarte quand même les formats vidéo non lus, sauf la 4K, que le serveur ramène à votre écran."
+  },
+  "conversionNon": {
+    "message": "Ce logiciel lit les fichiers tels quels : un format que l’appareil ne lit pas est écarté."
+  },
+  "sonServeur": {
+    "message": "$1 convertit le son sans effort : aucun format audio ne sera écarté. Ces cases servent seulement à information."
+  },
+  "son_tv": {
+    "message": "Haut-parleurs de la télé"
+  },
+  "son_tvAide": {
+    "message": "Le son sort de la télé elle-même."
+  },
+  "son_barreDolby": {
+    "message": "Barre de son Dolby"
+  },
+  "son_barreDolbyAide": {
+    "message": "Branchée à la télé (ARC ou eARC), sans DTS."
+  },
+  "son_barreDts": {
+    "message": "Barre de son ou ampli Dolby et DTS"
+  },
+  "son_barreDtsAide": {
+    "message": "Branché à la télé : la télé doit laisser passer le DTS."
+  },
+  "son_ampli": {
+    "message": "Ampli home cinéma branché au lecteur"
+  },
+  "son_ampliAide": {
+    "message": "Le lecteur va directement à l’ampli : tous les formats passent."
+  },
+  "langue_vo": {
+    "message": "Version originale"
+  },
+  "aGarder": {
+    "message": "Garder aussi mes mots actuels"
+  },
+  "aucun": {
+    "message": "Aucun"
+  },
+  "precedent": {
+    "message": "Précédent"
+  },
+  "suivant": {
+    "message": "Suivant"
+  },
+  "appliquer": {
+    "message": "Appliquer ces réglages"
+  },
+  "saufGroupe": {
+    "message": "sauf si la ligne contient : $1"
+  },
+  "capAide_ecranHdr": {
+    "message": "HDR10 : une image plus lumineuse aux couleurs plus riches. Un écran qui ne le gère pas montre une image terne ou délavée."
+  },
+  "capAide_ecranDv": {
+    "message": "Dolby Vision : une version améliorée du HDR, signée Dolby. Sans elle, certains fichiers s’affichent avec des couleurs fausses (violet, vert)."
+  },
+  "capAide_lecteurHdr": {
+    "message": "HDR10 : une image plus lumineuse aux couleurs plus riches. Le lecteur doit savoir l’envoyer à l’écran."
+  },
+  "capAide_lecteurDv": {
+    "message": "Dolby Vision : une version améliorée du HDR, signée Dolby. Un lecteur qui ne le gère pas peut afficher des couleurs fausses."
+  },
+  "capAide_av1": {
+    "message": "AV1 : un format vidéo récent, plus compact que le x265. Les appareils anciens ne le lisent souvent pas, ou saccadent."
+  },
+  "capAide_iso": {
+    "message": "Image de disque : la copie complète d’un Blu-ray, avec menus et bonus. Très lourde, et peu de lecteurs l’ouvrent."
+  },
+  "capAide_ac3": {
+    "message": "Dolby Digital : le son 5.1 le plus répandu, lu presque partout."
+  },
+  "capAide_eac3": {
+    "message": "Dolby Digital Plus : la version moderne du Dolby Digital, utilisée par le streaming et souvent pour l’Atmos."
+  },
+  "capAide_dts": {
+    "message": "DTS : le son concurrent du Dolby, fréquent sur les Blu-ray. Plusieurs marques l’ont retiré de leurs télés (Samsung depuis 2018)."
+  },
+  "capAide_truehd": {
+    "message": "Dolby TrueHD : le son sans perte des Blu-ray, souvent avec Atmos. Il faut une barre de son ou un ampli qui le gère."
+  },
+  "aVerifierAide": {
+    "message": "« à vérifier » : aucune source fiable ne le confirme pour votre matériel. Tamis le compte comme non lu par prudence ; cochez la case si la fiche de votre appareil dit le contraire."
+  },
+  "sommaire": {
+    "message": "Sommaire"
+  },
+  "apercuMarquer": {
+    "message": "Aperçu : lignes écartées en rouge et atténuées, avec leur raison ; meilleur choix encadré en vert."
+  },
+  "apercuCacher": {
+    "message": "Aperçu : lignes écartées masquées ; seules restent les autres, meilleur choix encadré en vert."
+  },
+  "capture_activer": {
+    "message": "Fenêtre de Tamis sur un site pas encore activé, avec le bouton « Activer sur ce site »."
+  },
+  "capture_lire": {
+    "message": "Liste de fichiers vue par Tamis : meilleur choix encadré en vert en tête, lignes trop lourdes étiquetées en gris, lignes écartées en rouge à la fin."
+  },
+  "capture_mots": {
+    "message": "Mots qui écartent la ligne et panneau d’exceptions du mot HDR : 2160p, 2160, 4K, UHD, UHDLight, 4KLight."
+  },
+  "capture_clic": {
+    "message": "Fenêtre de confirmation après un clic droit : chaque mot de la sélection en case à cocher, avec les avertissements."
+  },
+  "capture_assistant": {
+    "message": "Étape « Votre lecteur » de l’assistant : logiciel, appareil et ce que l’équipement sait lire, expliqué case par case."
+  },
+  "tailleObligatoire": {
+    "message": "Indiquez une taille visée, par exemple 3,6."
+  },
+  "champObligatoire": {
+    "message": "champ obligatoire"
+  },
+  "langues": {
+    "message": "Langues"
+  },
+  "languesAide": {
+    "message": "Vos langues, de la préférée à la moins voulue (trois au plus) : la 1re donne 18 points, la 2e 8, la 3e 4. Un clic sur une langue montre les mots qui la signalent dans un nom de fichier ; MULTi (plusieurs pistes) est rangé dans « Version originale », ajoutez-le à votre langue si, sur vos sites, il l’inclut toujours."
+  },
+  "explicationLangue": {
+    "message": "Langue : $1."
+  },
+  "resumeLignesLibelle": {
+    "message": "lignes repérées"
+  },
+  "resumeEcarteesLibelle": {
+    "message": "écartées"
+  },
+  "plusLeger": {
+    "message": "Le plus léger"
+  },
+  "meilleureImage": {
+    "message": "Meilleure image"
+  },
+  "reperesTitre": {
+    "message": "Mots repérés, pas encore réglés"
+  },
+  "reperesAide": {
+    "message": "Codifications (langue, qualité, codec, son) présentes sur plusieurs lignes de cette page."
+  },
+  "reperesLignes": {
+    "message": "$1 lignes"
+  },
+  "reperesEcarter": {
+    "message": "Écarter"
+  },
+  "reperesBonus": {
+    "message": "Bonus"
+  },
+  "reperesEcarterMot": {
+    "message": "Écarter les lignes avec « $1 »"
+  },
+  "reperesBonusMot": {
+    "message": "Ajouter « $1 » en mot bonus"
+  },
+  "ignorerMot": {
+    "message": "Ignorer « $1 » : il ne sera plus proposé"
+  },
+  "reperesPlus": {
+    "message": "Afficher les $1 autres"
+  },
+  "reperesMoins": {
+    "message": "Afficher moins"
+  },
+  "montrerLigne": {
+    "message": "Montrer cette ligne sur la page"
+  },
+  "motsIgnores": {
+    "message": "Mots ignorés"
+  },
+  "motsIgnoresAide": {
+    "message": "Mots repérés sur une page que vous avez choisi de ne plus voir proposés (✕ dans la fenêtre de Tamis). Retirez-en un pour qu’il soit de nouveau proposé."
+  },
+  "vide_ignores": {
+    "message": "Aucun mot ignoré."
+  },
+  "manuel_lire_5": {
+    "message": "Dans la fenêtre de Tamis, cliquez sur le meilleur choix ou sur une alternative : la page défile jusqu’à la ligne, qui s’entoure un instant d’orange."
+  },
+  "manuel_lire_6": {
+    "message": "Le plus léger garde la définition du meilleur choix (pas de 720p proposé pour un écran Full HD) ; la meilleure image reste sous la taille maximum."
+  },
+  "manuel_clic_4": {
+    "message": "La fenêtre de Tamis propose aussi les mots repérés sur la page et pas encore réglés (x264, AC3…) : Écarter, Bonus, ou ✕ pour ne plus le voir (liste « Mots ignorés » dans les réglages). Seuls les mots d’allure technique (un chiffre ou deux capitales) présents sur plusieurs lignes, mais pas toutes, sont proposés."
+  },
+  "langue_fr_fr": {
+    "message": "Français (France)"
+  },
+  "langue_fr_qc": {
+    "message": "Français (Québec)"
+  },
+  "langue_en": {
+    "message": "Anglais"
+  },
+  "langue_de": {
+    "message": "Allemand"
+  },
+  "langue_es": {
+    "message": "Espagnol (Espagne)"
+  },
+  "langue_es_la": {
+    "message": "Espagnol (Amérique latine)"
+  },
+  "langue_it": {
+    "message": "Italien"
+  },
+  "langue_pt_pt": {
+    "message": "Portugais (Portugal)"
+  },
+  "langue_pt_br": {
+    "message": "Portugais (Brésil)"
+  },
+  "langue_nl": {
+    "message": "Néerlandais"
+  },
+  "langue_pl": {
+    "message": "Polonais"
+  },
+  "langue_ru": {
+    "message": "Russe"
+  },
+  "langue_tr": {
+    "message": "Turc"
+  },
+  "langue_ar": {
+    "message": "Arabe"
+  },
+  "langue_ja": {
+    "message": "Japonais"
+  },
+  "langue_ko": {
+    "message": "Coréen"
+  },
+  "langue_zh": {
+    "message": "Chinois"
+  },
+  "langue_hi": {
+    "message": "Hindi"
+  },
+  "langue_sv": {
+    "message": "Suédois"
+  },
+  "langue_da": {
+    "message": "Danois"
+  },
+  "langue_no": {
+    "message": "Norvégien"
+  },
+  "langue_fi": {
+    "message": "Finnois"
+  },
+  "languesAjouter": {
+    "message": "Ajouter une langue…"
+  },
+  "langueAutre": {
+    "message": "Autre (je choisis les mots)"
+  },
+  "langueAutreNom": {
+    "message": "Nom de la langue"
+  },
+  "langueAutreNomVide": {
+    "message": "Indiquez le nom de la langue."
+  },
+  "languesChoisir": {
+    "message": "Choisissez une langue dans la liste."
+  },
+  "languesMax": {
+    "message": "Trois langues au plus : retirez-en une pour en ajouter une autre."
+  },
+  "languesVide": {
+    "message": "Aucune langue : la langue ne compte pas dans le choix."
+  },
+  "langueMotsTitre": {
+    "message": "Mots qui signalent « $1 »"
+  },
+  "langueMotsAide": {
+    "message": "Un de ces mots dans le nom du fichier suffit. Mots de départ courants, à adapter à vos sites."
+  },
+  "langueAucunMot": {
+    "message": "Aucun mot : ajoutez-en un."
+  },
+  "langueMotExemple": {
+    "message": "Ex. : VFF, GERMAN, LATINO"
+  },
+  "langueMotsDepart": {
+    "message": "Revenir aux mots de départ"
+  },
+  "langueRangNom": {
+    "message": "$1. $2 : voir ses mots"
+  },
+  "languePoints": {
+    "message": "$1 points quand la ligne est dans cette langue"
+  },
+  "langueMonter": {
+    "message": "Monter « $1 »"
+  },
+  "langueDescendre": {
+    "message": "Descendre « $1 »"
+  },
+  "interrupteurSite": {
+    "message": "Tamis sur ce site"
+  },
+  "langue_fr_be": {
+    "message": "Français (Belgique)"
+  }
+}

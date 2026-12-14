@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="titreReglages">Réglages de Tamis</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="bandeau">
+    <h1><img src="icons/icone-48.png" alt="" width="32" height="32"> <span data-i18n="titreReglages">Réglages de Tamis</span></h1>
+    <button type="button" id="pause" class="interrupteur" role="switch" aria-checked="false">
+      <span data-i18n="pause">Pause</span><span class="piste" aria-hidden="true"></span>
+    </button>
+  </header>
+  <nav class="onglets" role="tablist" data-i18n-aria-label="onglets">
+    <button type="button" role="tab" id="onglet-reglages" aria-controls="panneau-reglages" aria-selected="true" data-i18n="ongletReglages"></button>
+    <button type="button" role="tab" id="onglet-assistant" aria-controls="panneau-assistant" aria-selected="false" tabindex="-1" data-i18n="ongletAssistant"></button>
+    <button type="button" role="tab" id="onglet-aide" aria-controls="panneau-aide" aria-selected="false" tabindex="-1" data-i18n="ongletAide"></button>
+  </nav>
+  <p id="statut" class="statut" role="status" aria-live="polite"></p>
+
+  <main role="tabpanel" id="panneau-reglages" aria-labelledby="onglet-reglages" tabindex="0">
+    <section aria-labelledby="t-sites">
+      <h2 id="t-sites" data-i18n="sites">Sites</h2>
+      <p class="aide" data-i18n="sitesAide"></p>
+      <ul class="puces" id="sites"></ul>
+      <form class="ajout" data-liste="sites" novalidate>
+        <label class="sr" for="ajout-sites" data-i18n="ajouterSite"></label>
+        <input type="text" id="ajout-sites" data-i18n-placeholder="exempleSite" aria-describedby="erreur-sites" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="ajouter"></button>
+      </form>
+      <p class="erreur" id="erreur-sites"></p>
+    </section>
+
+    <section aria-labelledby="t-barrer">
+      <h2 id="t-barrer" data-i18n="barrerTitre"></h2>
+      <h3 data-i18n="motsBloques"></h3>
+      <p class="aide" data-i18n="motsBloquesAide"></p>
+      <ul class="puces" id="bloques"></ul>
+      <form class="ajout" data-liste="bloques" novalidate>
+        <label class="sr" for="ajout-bloques" data-i18n="ajouterMot"></label>
+        <input type="text" id="ajout-bloques" data-i18n-placeholder="exempleMot" aria-describedby="erreur-bloques" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="ajouter"></button>
+      </form>
+      <p class="erreur" id="erreur-bloques"></p>
+      <div class="exceptions" id="exceptions" role="group" aria-labelledby="exceptions-titre" hidden>
+        <p id="exceptions-titre" class="exceptions-titre"></p>
+        <p class="aide" data-i18n="exceptionsAide"></p>
+        <ul class="puces" id="liste-exceptions"></ul>
+        <form class="ajout" id="form-exception" novalidate>
+          <label class="sr" for="ajout-exception" data-i18n="ajouterException"></label>
+          <input type="text" id="ajout-exception" data-i18n-placeholder="exempleException" aria-describedby="erreur-exception" autocomplete="off" spellcheck="false">
+          <button type="submit" data-i18n="ajouter"></button>
+        </form>
+        <p class="erreur" id="erreur-exception"></p>
+        <button type="button" id="fermer-exceptions" data-i18n="fermer"></button>
+      </div>
+
+      <fieldset>
+        <legend><h3 data-i18n="effet"></h3></legend>
+        <div class="effet">
+          <div class="segments">
+            <label><input type="radio" name="effet" value="marquer"><span data-i18n="effet_marquer"></span></label>
+            <label><input type="radio" name="effet" value="cacher"><span data-i18n="effet_cacher"></span></label>
+          </div>
+          <picture class="apercu apercu-marquer">
+            <source srcset="aide/effet-marquer-sombre.webp" media="(prefers-color-scheme: dark)">
+            <img src="aide/effet-marquer-clair.webp" width="452" height="264" data-i18n-alt="apercuMarquer" alt="">
+          </picture>
+          <picture class="apercu apercu-cacher">
+            <source srcset="aide/effet-cacher-sombre.webp" media="(prefers-color-scheme: dark)">
+            <img src="aide/effet-cacher-clair.webp" width="452" height="264" data-i18n-alt="apercuCacher" alt="">
+          </picture>
+        </div>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="t-meilleur">
+      <h2 id="t-meilleur" data-i18n="meilleurTitre"></h2>
+      <p class="aide" data-i18n="meilleurAide"></p>
+      <fieldset>
+        <legend><h3 data-i18n="ecran"></h3></legend>
+        <div class="segments">
+          <label><input type="radio" name="ecran" value="2160"><span data-i18n="ecran_2160"></span></label>
+          <label><input type="radio" name="ecran" value="1080"><span data-i18n="ecran_1080"></span></label>
+          <label><input type="radio" name="ecran" value="720"><span data-i18n="ecran_720"></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><h3 data-i18n="priorite"></h3></legend>
+        <div class="segments">
+          <label><input type="radio" name="priorite" value="taille"><span data-i18n="priorite_taille"></span></label>
+          <label><input type="radio" name="priorite" value="equilibre"><span data-i18n="priorite_equilibre"></span></label>
+          <label><input type="radio" name="priorite" value="qualite"><span data-i18n="priorite_qualite"></span></label>
+        </div>
+      </fieldset>
+      <div class="cases">
+        <label><input type="checkbox" id="trier"><span data-i18n="trier"></span></label>
+      </div>
+      <p class="aide" data-i18n="trierAide"></p>
+      <div class="tailles">
+        <div>
+          <label for="taille-ideale"><h3><span data-i18n="tailleIdeale"></span> <span class="requis" aria-hidden="true">*</span></h3></label>
+          <input type="text" id="taille-ideale" class="obligatoire" inputmode="decimal" required aria-required="true" aria-describedby="aide-ideale erreur-ideale" autocomplete="off">
+          <p class="aide" id="aide-ideale"></p>
+          <p class="erreur" id="erreur-ideale"></p>
+        </div>
+        <div>
+          <label for="taille-max"><h3 data-i18n="tailleMax"></h3></label>
+          <input type="text" id="taille-max" inputmode="decimal" aria-describedby="aide-max erreur-max" autocomplete="off">
+          <p class="aide" id="aide-max" data-i18n="tailleMaxAide"></p>
+          <p class="erreur" id="erreur-max"></p>
+        </div>
+      </div>
+      <p class="aide mention-requis"><span aria-hidden="true">*</span> <span data-i18n="champObligatoire"></span></p>
+      <h3 data-i18n="langues"></h3>
+      <p class="aide" data-i18n="languesAide"></p>
+      <div id="langues-editeur" class="editeur-langues"></div>
+      <h3 data-i18n="motsBonus"></h3>
+      <p class="aide" data-i18n="motsBonusAide"></p>
+      <ul class="puces" id="preferes"></ul>
+      <form class="ajout" data-liste="preferes" novalidate>
+        <label class="sr" for="ajout-preferes" data-i18n="ajouterMot"></label>
+        <input type="text" id="ajout-preferes" data-i18n-placeholder="exempleBonus" aria-describedby="erreur-preferes" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="ajouter"></button>
+      </form>
+      <p class="erreur" id="erreur-preferes"></p>
+      <h3 data-i18n="motsIgnores"></h3>
+      <p class="aide" data-i18n="motsIgnoresAide"></p>
+      <ul class="puces" id="ignores"></ul>
+    </section>
+
+    <section aria-labelledby="t-separateurs">
+      <h2 id="t-separateurs" data-i18n="separateurs"></h2>
+      <p class="aide" data-i18n="separateursAide"></p>
+      <ul class="puces" id="separateurs"></ul>
+      <form class="ajout" data-liste="separateurs" novalidate>
+        <label class="sr" for="ajout-separateurs" data-i18n="ajouterSeparateur"></label>
+        <input type="text" id="ajout-separateurs" maxlength="1" data-i18n-placeholder="exempleSeparateur" aria-describedby="erreur-separateurs" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="ajouter"></button>
+      </form>
+      <p class="erreur" id="erreur-separateurs"></p>
+    </section>
+    <section aria-labelledby="t-sauvegarde">
+      <h2 id="t-sauvegarde" data-i18n="sauvegarde"></h2>
+      <p class="aide" data-i18n="sauvegardeAide"></p>
+      <div class="actions">
+        <button type="button" id="exporter" data-i18n="exporter"></button>
+        <button type="button" id="importer" data-i18n="importer"></button>
+        <input type="file" id="fichier-import" accept=".json,application/json" hidden>
+      </div>
+      <p class="erreur" id="erreur-import" role="alert"></p>
+    </section>
+  </main>
+  <main role="tabpanel" id="panneau-assistant" aria-labelledby="onglet-assistant" tabindex="0" hidden>
+    <section id="assistant" aria-labelledby="t-assistant">
+      <h2 id="t-assistant" data-i18n="assistantTitre"></h2>
+      <p class="aide" data-i18n="assistantAide"></p>
+      <ol class="etapes" id="etapes"></ol>
+
+      <form id="form-assistant" novalidate>
+        <fieldset class="etape" data-etape="ecran">
+          <legend><h3 data-i18n="etape_ecran"></h3></legend>
+          <div class="champs">
+            <div class="champ"><label for="a-marque" data-i18n="aMarque"></label><select id="a-marque"></select></div>
+            <div class="champ"><label for="a-annee" data-i18n="aAnnee"></label><select id="a-annee"></select></div>
+          </div>
+          <fieldset><legend class="petit" data-i18n="aDefinition"></legend>
+            <div class="segments" id="a-definition">
+              <label><input type="radio" name="a-definition" value="2160"><span data-i18n="ecran_2160"></span></label>
+              <label><input type="radio" name="a-definition" value="1080"><span data-i18n="ecran_1080"></span></label>
+              <label><input type="radio" name="a-definition" value="720"><span data-i18n="ecran_720"></span></label>
+            </div>
+          </fieldset>
+          <div class="deduit" data-capacites="ecranHdr ecranDv"></div>
+        </fieldset>
+
+        <fieldset class="etape" data-etape="lecteur" hidden>
+          <legend><h3 data-i18n="etape_lecteur"></h3></legend>
+          <div class="champs">
+            <div class="champ"><label for="a-logiciel" data-i18n="aLogiciel"></label><select id="a-logiciel"></select></div>
+            <div class="champ"><label for="a-appareil" data-i18n="aAppareil"></label><select id="a-appareil"></select></div>
+          </div>
+          <p class="aide" id="a-conversion"></p>
+          <div class="deduit" data-capacites="lecteurHdr lecteurDv av1 iso"></div>
+        </fieldset>
+
+        <fieldset class="etape" data-etape="son" hidden>
+          <legend><h3 data-i18n="etape_son"></h3></legend>
+          <div class="choix-cartes" id="a-son">
+            <label><input type="radio" name="a-son" value="tv"><span><strong data-i18n="son_tv"></strong><small data-i18n="son_tvAide"></small></span></label>
+            <label><input type="radio" name="a-son" value="barreDolby"><span><strong data-i18n="son_barreDolby"></strong><small data-i18n="son_barreDolbyAide"></small></span></label>
+            <label><input type="radio" name="a-son" value="barreDts"><span><strong data-i18n="son_barreDts"></strong><small data-i18n="son_barreDtsAide"></small></span></label>
+            <label><input type="radio" name="a-son" value="ampli"><span><strong data-i18n="son_ampli"></strong><small data-i18n="son_ampliAide"></small></span></label>
+          </div>
+          <p class="aide" id="a-son-serveur"></p>
+          <div class="deduit" data-capacites="ac3 eac3 dts truehd"></div>
+        </fieldset>
+
+        <fieldset class="etape" data-etape="langue" hidden>
+          <legend><h3 data-i18n="etape_langue"></h3></legend>
+          <p class="aide" data-i18n="languesAide"></p>
+          <div id="a-langues-editeur" class="editeur-langues"></div>
+        </fieldset>
+
+        <fieldset class="etape" data-etape="place" hidden>
+          <legend><h3 data-i18n="etape_place"></h3></legend>
+          <fieldset><legend class="petit" data-i18n="priorite"></legend>
+            <div class="segments">
+              <label><input type="radio" name="a-priorite" value="taille"><span data-i18n="priorite_taille"></span></label>
+              <label><input type="radio" name="a-priorite" value="equilibre"><span data-i18n="priorite_equilibre"></span></label>
+              <label><input type="radio" name="a-priorite" value="qualite"><span data-i18n="priorite_qualite"></span></label>
+            </div>
+          </fieldset>
+          <div class="champ"><label for="a-taille-max" data-i18n="tailleMax"></label><select id="a-taille-max"></select></div>
+        </fieldset>
+
+        <fieldset class="etape" data-etape="resume" hidden>
+          <legend><h3 data-i18n="etape_resume"></h3></legend>
+          <dl class="resume" id="a-resume"></dl>
+          <div class="cases">
+            <label><input type="checkbox" id="a-garder"><span data-i18n="aGarder"></span></label>
+          </div>
+        </fieldset>
+
+        <div class="actions navigation">
+          <button type="button" id="a-precedent" data-i18n="precedent"></button>
+          <button type="submit" id="a-suivant" class="principal" data-i18n="suivant"></button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <main role="tabpanel" id="panneau-aide" class="lecture" aria-labelledby="onglet-aide" tabindex="0" hidden>
+    <nav class="sommaire" aria-labelledby="t-sommaire">
+      <h2 id="t-sommaire" data-i18n="sommaire"></h2>
+      <ul>
+        <li><a href="#m-activer" data-i18n="manuel_activer"></a></li>
+        <li><a href="#m-lire" data-i18n="manuel_lire"></a></li>
+        <li><a href="#m-mots" data-i18n="manuel_mots"></a></li>
+        <li><a href="#m-clic" data-i18n="manuel_clic"></a></li>
+        <li><a href="#m-meilleur" data-i18n="manuel_meilleur"></a></li>
+        <li><a href="#m-assistant" data-i18n="manuel_assistant"></a></li>
+        <li><a href="#m-sauvegarde" data-i18n="manuel_sauvegarde"></a></li>
+        <li><a href="#m-limites" data-i18n="manuel_limites"></a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="m-activer">
+      <h2 tabindex="-1" id="m-activer" data-i18n="manuel_activer"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_activer_1"></li>
+        <li data-i18n="manuel_activer_2"></li>
+        <li data-i18n="manuel_activer_3"></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="aide/fenetre-sombre.webp" media="(prefers-color-scheme: dark)">
+          <img src="aide/fenetre-clair.webp" width="320" height="330" loading="lazy" data-i18n-alt="capture_activer" alt="">
+        </picture>
+      </figure>
+    </section>
+    <section aria-labelledby="m-lire">
+      <h2 tabindex="-1" id="m-lire" data-i18n="manuel_lire"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_lire_1"></li>
+        <li data-i18n="manuel_lire_2"></li>
+        <li data-i18n="manuel_lire_3"></li>
+        <li data-i18n="manuel_lire_4"></li>
+        <li data-i18n="manuel_lire_5"></li>
+        <li data-i18n="manuel_lire_6"></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="aide/page-sombre.webp" media="(prefers-color-scheme: dark)">
+          <img src="aide/page-clair.webp" width="784" height="292" loading="lazy" data-i18n-alt="capture_lire" alt="">
+        </picture>
+      </figure>
+    </section>
+    <section aria-labelledby="m-mots">
+      <h2 tabindex="-1" id="m-mots" data-i18n="manuel_mots"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_mots_1"></li>
+        <li data-i18n="manuel_mots_2"></li>
+        <li data-i18n="manuel_mots_3"></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="aide/exceptions-sombre.webp" media="(prefers-color-scheme: dark)">
+          <img src="aide/exceptions-clair.webp" width="704" height="584" loading="lazy" data-i18n-alt="capture_mots" alt="">
+        </picture>
+      </figure>
+    </section>
+    <section aria-labelledby="m-clic">
+      <h2 tabindex="-1" id="m-clic" data-i18n="manuel_clic"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_clic_1"></li>
+        <li data-i18n="manuel_clic_2"></li>
+        <li data-i18n="manuel_clic_3"></li>
+        <li data-i18n="manuel_clic_4"></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="aide/clic-droit-sombre.webp" media="(prefers-color-scheme: dark)">
+          <img src="aide/clic-droit-clair.webp" width="456" height="458" loading="lazy" data-i18n-alt="capture_clic" alt="">
+        </picture>
+      </figure>
+    </section>
+    <section aria-labelledby="m-meilleur">
+      <h2 tabindex="-1" id="m-meilleur" data-i18n="manuel_meilleur"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_meilleur_1"></li>
+        <li data-i18n="manuel_meilleur_2"></li>
+        <li data-i18n="manuel_meilleur_3"></li>
+        <li data-i18n="manuel_meilleur_4"></li>
+      </ul>
+    </section>
+    <section aria-labelledby="m-assistant">
+      <h2 tabindex="-1" id="m-assistant" data-i18n="manuel_assistant"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_assistant_1"></li>
+        <li data-i18n="manuel_assistant_2"></li>
+      </ul>
+      <figure>
+        <picture>
+          <source srcset="aide/assistant-sombre.webp" media="(prefers-color-scheme: dark)">
+          <img src="aide/assistant-clair.webp" width="728" height="640" loading="lazy" data-i18n-alt="capture_assistant" alt="">
+        </picture>
+      </figure>
+    </section>
+    <section aria-labelledby="m-sauvegarde">
+      <h2 tabindex="-1" id="m-sauvegarde" data-i18n="manuel_sauvegarde"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_sauvegarde_1"></li>
+        <li data-i18n="manuel_sauvegarde_2"></li>
+      </ul>
+    </section>
+    <section aria-labelledby="m-limites">
+      <h2 tabindex="-1" id="m-limites" data-i18n="manuel_limites"></h2>
+      <ul class="manuel">
+        <li data-i18n="manuel_limites_1"></li>
+        <li data-i18n="manuel_limites_2"></li>
+        <li data-i18n="manuel_limites_3"></li>
+        <li data-i18n="manuel_limites_4"></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="confirmer-import" aria-labelledby="t-confirmer-import">
+    <form method="dialog">
+      <h2 id="t-confirmer-import" data-i18n="importTitre"></h2>
+      <p id="resume-import"></p>
+      <p class="aide" data-i18n="importAvertissement"></p>
+      <div class="actions fin">
+        <button type="submit" value="annuler" data-i18n="annuler"></button>
+        <button type="submit" value="remplacer" id="remplacer" class="principal" data-i18n="importRemplacer"></button>
+      </div>
+    </form>
+  </dialog>
+  <script src="options.js"></script>
+</body>
+</html>

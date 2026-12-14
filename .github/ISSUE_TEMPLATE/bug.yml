@@ -1,0 +1,37 @@
+name: Bug
+description: Quelque chose ne marche pas / Something is broken
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version de Tamis / Tamis version
+      description: brave://extensions ou chrome://extensions
+      placeholder: "0.8.0"
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur et version / Browser and version
+      placeholder: "Brave 1.85, Chrome 143…"
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce que vous attendiez / What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: obtenu
+    attributes:
+      label: Ce qui s'est passé / What happened
+      description: Capture d'écran bienvenue / Screenshot welcome
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire / Steps to reproduce
+      description: Sans adresse de site si vous préférez ; un extrait du texte des lignes suffit souvent.

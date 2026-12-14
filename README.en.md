@@ -1,0 +1,137 @@
+# Tamis
+
+*[Version française](README.md)*
+
+**Tamis** is a **Brave** and **Chrome** extension that helps you pick the right release of a movie or
+a series from a list. On the sites you choose, it **sets aside** the rows that don't suit you,
+**highlights the best choice** for your screen, player, languages and available space, then
+**ranks** the rows from best to worst.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/page-sombre.webp">
+  <img src="static/aide/page-clair.webp" alt="A release list: best pick framed in green, an alternative in orange, set-aside rows faded with their reason">
+</picture>
+
+- Free, no account, no ads; **no data leaves your browser**.
+- Acts only on the sites you enable; nothing runs elsewhere.
+- French and English, light and dark theme, keyboard friendly.
+
+*Screenshots show the French interface; the extension follows your browser's language.*
+
+## Install
+
+Tamis is not on the Chrome Web Store: it installs in a few clicks from GitHub.
+
+1. Open the [**Releases**](https://github.com/gagresta/tamis/releases/latest) page and download
+   `tamis-<version>.zip`.
+2. Unzip it into a folder you will keep (Tamis reads it at every start).
+3. Open `brave://extensions` or `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped folder.
+5. Pin Tamis: puzzle icon in the toolbar, then the pin next to Tamis.
+
+**Update**: replace the folder's content with the new version, then click **Reload** on the Tamis
+card. Settings are kept.
+
+## Getting started
+
+On install, a **wizard** asks a few questions (your TV, player, sound, languages, file size) and
+proposes settings that you confirm or change.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/assistant-sombre.webp">
+  <img src="static/aide/assistant-clair.webp" alt="The setup wizard, step by step" width="640">
+</picture>
+
+Then, on a release site, click the Tamis icon and **Turn on for this site**. The browser asks for
+access to that site once; the switch next to the site name turns it off.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/fenetre-sombre.webp">
+  <img src="static/aide/fenetre-clair.webp" alt="The Tamis popup on a site not yet enabled" width="320">
+</picture>
+
+## What Tamis does
+
+### Set aside the rows that don't suit you
+
+A row containing a **blocking word** gets a red edge, is faded and shows the reason. You can also
+choose to **hide** it. A word can have **exceptions**: “HDR, except 2160p, 4K, UHD” sets HDR aside
+only when the screen can't show it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/exceptions-sombre.webp">
+  <img src="static/aide/exceptions-clair.webp" alt="A blocking word and its exceptions" width="640">
+</picture>
+
+To add words without typing: **select text** on the page, **right-click** → **Tamis** →
+**Set aside rows with these words…** or **Add as bonus words…**. The text is split at dots and
+spaces; duplicates and words present on every row are flagged.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="static/aide/clic-droit-sombre.webp">
+  <img src="static/aide/clic-droit-clair.webp" alt="The confirmation window after a right-click" width="640">
+</picture>
+
+### Pick the best choice
+
+Each remaining row scores points for:
+
+| Criterion | Points |
+| --- | --- |
+| Definition equal to the screen's | 60 (above: 52; one step below: 35; two: 15) |
+| Source | Remux or disc 25, Blu-ray 22, WEB 18, BDRip 15, Light 14, WEBRip 12, HDTV 8, DVD 6, camera 0 |
+| x265 / HEVC | +5 |
+| HDR (only with a 4K screen) | +4 |
+| Your languages, by rank | +18, +8, +4 |
+| Each bonus word (three at most) | +6 |
+
+Tamis then removes points by the distance to the **target size**: 100 MB more costs almost
+nothing, double costs as much as half. A row above your **maximum size** is never chosen.
+
+Besides the **Best pick** (green frame), two alternatives may show: **Lightest** (blue frame) and
+**Best picture** (orange frame). Clicking a choice in the popup scrolls the page to its row.
+
+### Languages
+
+Rank up to **three languages** among 24 (French from France, Quebec or Belgium, original version,
+English, German, Spanish…) or create your own. Each language is recognised by its words (VFF,
+TRUEFRENCH, VOSTFR, GERMAN…), which you can edit.
+
+### Spotted words
+
+The popup suggests the **codes** found on the page and not yet set (AC3, TrueHD, 10bit…): one click
+files them as blocking or bonus words, or ignores them for good.
+
+### Backup
+
+Settings follow your browser account. **Export my settings** and **Import a file** (bottom of the
+settings) let you keep or copy them. An example is provided:
+[`config/exemple-tele-full-hd-plex.json`](config/exemple-tele-full-hd-plex.json).
+
+The full illustrated **user guide** is inside the extension: Tamis popup → **User guide**.
+
+## Privacy
+
+- Tamis only reads the text of pages on the sites you enabled, only to mark them.
+- Nothing is sent anywhere: no server, no analytics, no ads.
+- Access to a site is returned when you disable it.
+
+## Known limits
+
+- A **row** is a repeated element showing a size (GB, MB…): a list without sizes is not analysed.
+- Tamis only reads the **displayed text**: a format not written in the name can't be recognised.
+- One best choice per page, even if it shows several lists.
+- Ranking only changes the display: keyboard order stays the site's; a classic HTML table is not ranked.
+- The browser limits each word list to about a hundred entries (synced storage).
+
+## Contributing
+
+Proposals are welcome within the frame described in [CONTRIBUTING.md](CONTRIBUTING.md): one change
+at a time, tests and automatic check green, texts in French and English. Maintained in spare time:
+proposals are reviewed with no guaranteed delay.
+
+## Licence
+
+Copyright 2026 Tanlong. Released under the [PolyForm Strict License 1.0.0](LICENSE.md):
+**free use for noncommercial purposes**. Changes, redistribution and any commercial use are not
+allowed, except to propose a change to this repository (see [CONTRIBUTING.md](CONTRIBUTING.md)).

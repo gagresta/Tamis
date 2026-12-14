@@ -1,0 +1,18 @@
+name: Idée / Idea
+description: Proposer une amélioration avant d'écrire du code / Suggest an improvement before coding
+labels: [idée]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin / The need
+      description: Quel problème cela résout-il, sur quel type de page ? / What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Ce que vous proposez / Your proposal
+      description: Ce qu'on verrait à l'écran / What would be visible on screen
+    validations:
+      required: true

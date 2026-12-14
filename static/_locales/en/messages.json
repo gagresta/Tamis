@@ -1,0 +1,905 @@
+{
+  "nom": {
+    "message": "Tamis"
+  },
+  "description": {
+    "message": "Sets aside unwanted rows in a file list and highlights the best pick for your format and size needs."
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "activerSite": {
+    "message": "Turn on for this site"
+  },
+  "effet": {
+    "message": "Effect"
+  },
+  "effet_cacher": {
+    "message": "Hide"
+  },
+  "pageNonPrise": {
+    "message": "Page not supported"
+  },
+  "pageNonPriseAide": {
+    "message": "Tamis only works on websites (http and https)."
+  },
+  "inactifSite": {
+    "message": "Tamis is off for this site."
+  },
+  "actifSite": {
+    "message": "On for this site"
+  },
+  "enPause": {
+    "message": "Paused: nothing is set aside."
+  },
+  "resumeAucunMeilleur": {
+    "message": "No best pick."
+  },
+  "resumeAucuneLigne": {
+    "message": "No row showing a size was found on this page."
+  },
+  "erreurEnregistrement": {
+    "message": "Couldn’t save. Try again."
+  },
+  "accesRefuse": {
+    "message": "Access denied: Tamis can’t work on this site without your permission."
+  },
+  "rechargerPage": {
+    "message": "Site turned on. Reload the page to analyze it."
+  },
+  "menu_bloques": {
+    "message": "Set aside rows with these words…"
+  },
+  "menu_preferes": {
+    "message": "Add as bonus words…"
+  },
+  "meilleurChoix": {
+    "message": "Best pick"
+  },
+  "explication": {
+    "message": "$1, target size $2."
+  },
+  "explicationBonus": {
+    "message": "Bonus: $1."
+  },
+  "barreMots": {
+    "message": "Set aside: $1"
+  },
+  "source_disque": {
+    "message": "Full disc"
+  },
+  "source_remux": {
+    "message": "Remux"
+  },
+  "source_light": {
+    "message": "Light"
+  },
+  "source_bdrip": {
+    "message": "BDRip"
+  },
+  "source_bluray": {
+    "message": "Blu-ray"
+  },
+  "source_webrip": {
+    "message": "WEBRip"
+  },
+  "source_web": {
+    "message": "WEB"
+  },
+  "source_hdtv": {
+    "message": "HDTV"
+  },
+  "source_dvd": {
+    "message": "DVD"
+  },
+  "source_cam": {
+    "message": "Cam"
+  },
+  "formatInconnu": {
+    "message": "unknown format"
+  },
+  "tailleGo": {
+    "message": "$1 GB"
+  },
+  "confTitre_bloques": {
+    "message": "Set aside rows with these words"
+  },
+  "confTitre_preferes": {
+    "message": "Add as bonus words"
+  },
+  "confAide_bloques": {
+    "message": "Check the words that should set a row aside."
+  },
+  "confAide_preferes": {
+    "message": "Check the words that should earn extra points."
+  },
+  "confAucunMot": {
+    "message": "No word to add in this selection."
+  },
+  "confEtat_present_bloques": {
+    "message": "already there"
+  },
+  "confEtat_present_preferes": {
+    "message": "already there"
+  },
+  "confEtat_autreListe_bloques": {
+    "message": "in bonus words, will be moved"
+  },
+  "confEtat_autreListe_preferes": {
+    "message": "in set-aside words, will be moved"
+  },
+  "confEtat_partout_bloques": {
+    "message": "would set aside every row"
+  },
+  "confEtat_partout_preferes": {
+    "message": "on every row"
+  },
+  "confRienCoche": {
+    "message": "Check at least one word."
+  },
+  "annuler": {
+    "message": "Cancel"
+  },
+  "ajouter": {
+    "message": "Add"
+  },
+  "limiteMots": {
+    "message": "List full: $1 words at most. Remove some first."
+  },
+  "titreReglages": {
+    "message": "Tamis settings"
+  },
+  "sites": {
+    "message": "Sites"
+  },
+  "sitesAide": {
+    "message": "Tamis only works on these sites and their subdomains. Easiest way: the “Turn on for this site” button in the Tamis window."
+  },
+  "ajouterSite": {
+    "message": "Add a site"
+  },
+  "exempleSite": {
+    "message": "example.com"
+  },
+  "barrerTitre": {
+    "message": "Rows to set aside"
+  },
+  "motsBloques": {
+    "message": "Words that set a row aside"
+  },
+  "motsBloquesAide": {
+    "message": "Whole words, ignoring case and accents: “TS” doesn’t match “TSA”. Click a word to give it exceptions."
+  },
+  "ajouterMot": {
+    "message": "Add a word"
+  },
+  "exempleMot": {
+    "message": "CAM"
+  },
+  "meilleurTitre": {
+    "message": "Best pick"
+  },
+  "meilleurAide": {
+    "message": "Among the rows not set aside, Tamis highlights in green the one that fits best: resolution, source, codec and bonus words add points, distance from the target size takes some away."
+  },
+  "ecran": {
+    "message": "My screen"
+  },
+  "ecran_2160": {
+    "message": "4K TV"
+  },
+  "ecran_1080": {
+    "message": "Full HD"
+  },
+  "ecran_720": {
+    "message": "Small screen"
+  },
+  "priorite": {
+    "message": "What matters most"
+  },
+  "priorite_taille": {
+    "message": "Small files"
+  },
+  "priorite_equilibre": {
+    "message": "Balance"
+  },
+  "priorite_qualite": {
+    "message": "Quality"
+  },
+  "tailleIdeale": {
+    "message": "Target size (GB)"
+  },
+  "tailleIdealeAide": {
+    "message": "Recommended for your screen and priority: $1. Changing screen or priority resets it to this value."
+  },
+  "tailleMax": {
+    "message": "Maximum size (GB)"
+  },
+  "tailleMaxAide": {
+    "message": "Above this size, a row is never offered as the best pick. Leave empty for no limit."
+  },
+  "tailleInvalide": {
+    "message": "Enter a number between 0 and $1, such as 6 or 6.5. Empty: no value."
+  },
+  "motsBonus": {
+    "message": "Bonus words"
+  },
+  "motsBonusAide": {
+    "message": "Each bonus word present adds points without forcing the pick. A word lives in one list only: adding it here removes it from the set-aside words."
+  },
+  "exempleBonus": {
+    "message": "x265"
+  },
+  "separateurs": {
+    "message": "Separators"
+  },
+  "separateursAide": {
+    "message": "When you add several words at once (right-click on a selection, or typing), Tamis splits the text at these characters. Example: “MULTi.VFF.1080p.WEB-DL” gives MULTi, VFF, 1080p and WEB-DL. Add “_” if your sites write “MULTi_VFF_1080p”. One character, no letter or digit."
+  },
+  "ajouterSeparateur": {
+    "message": "Add a separator"
+  },
+  "exempleSeparateur": {
+    "message": "_"
+  },
+  "espace": {
+    "message": "space"
+  },
+  "enregistre": {
+    "message": "Saved"
+  },
+  "vide_sites": {
+    "message": "No site: Tamis is off everywhere."
+  },
+  "vide_bloques": {
+    "message": "No words."
+  },
+  "vide_preferes": {
+    "message": "No bonus words."
+  },
+  "vide_separateurs": {
+    "message": "No separators."
+  },
+  "retirer": {
+    "message": "Remove $1"
+  },
+  "champVide": {
+    "message": "The field is empty."
+  },
+  "siteInvalide": {
+    "message": "Invalid site address. Example: example.com"
+  },
+  "siteDejaPresent": {
+    "message": "This site is already listed."
+  },
+  "limiteSites": {
+    "message": "$1 sites at most."
+  },
+  "motInvalide": {
+    "message": "No valid word (no digits only, $1 characters at most)."
+  },
+  "motDejaPresent": {
+    "message": "Already listed."
+  },
+  "separateurInvalide": {
+    "message": "One character, neither letter nor digit."
+  },
+  "separateurDejaPresent": {
+    "message": "This separator is already listed."
+  },
+  "separateurDernier": {
+    "message": "Keep at least one separator."
+  },
+  "limiteSeparateurs": {
+    "message": "$1 separators at most."
+  },
+  "sauvegarde": {
+    "message": "Backup"
+  },
+  "sauvegardeAide": {
+    "message": "Save your settings to a file to keep them or reuse them in another browser."
+  },
+  "exporter": {
+    "message": "Export my settings"
+  },
+  "importer": {
+    "message": "Import a file"
+  },
+  "exporte": {
+    "message": "Settings exported to your downloads"
+  },
+  "importTitre": {
+    "message": "Import these settings?"
+  },
+  "importResume": {
+    "message": "The file holds $1 sites, $2 set-aside words and $3 bonus words."
+  },
+  "importAvertissement": {
+    "message": "Your current settings will be replaced. Your sites are kept; those in the file are added and the browser will ask for access."
+  },
+  "importRemplacer": {
+    "message": "Replace my settings"
+  },
+  "importTermine": {
+    "message": "Settings imported"
+  },
+  "importSansSites": {
+    "message": "Settings imported without the new sites: access was denied."
+  },
+  "importErreur_taille": {
+    "message": "File too large: this isn’t a Tamis settings file."
+  },
+  "importErreur_json": {
+    "message": "Unreadable file: this isn’t a Tamis settings file."
+  },
+  "importErreur_format": {
+    "message": "This file doesn’t come from Tamis."
+  },
+  "importErreur_version": {
+    "message": "File made by a newer version of Tamis: update Tamis."
+  },
+  "importErreur_lecture": {
+    "message": "The file couldn’t be read."
+  },
+  "effet_marquer": {
+    "message": "Mark"
+  },
+  "trier": {
+    "message": "Sort rows from best to worst"
+  },
+  "trierAide": {
+    "message": "The best pick goes first, rows over the size limit and set-aside rows go last. Only the display changes: keyboard order stays the site’s, and an HTML table isn’t sorted."
+  },
+  "tropLourd": {
+    "message": "Over $1"
+  },
+  "saufListe": {
+    "message": "except $1"
+  },
+  "modifierExceptions": {
+    "message": "Exceptions for “$1”"
+  },
+  "exceptionsTitre": {
+    "message": "“$1” sets the row aside unless it contains:"
+  },
+  "exceptionsAide": {
+    "message": "Example: HDR except 2160p, 4K, UHD sets HDR aside only when the row isn’t 4K."
+  },
+  "ajouterException": {
+    "message": "Add an exception"
+  },
+  "exempleException": {
+    "message": "2160p"
+  },
+  "fermer": {
+    "message": "Close"
+  },
+  "vide_exceptions": {
+    "message": "No exception: the word always sets the row aside."
+  },
+  "limiteExceptions": {
+    "message": "$1 exceptions at most per word."
+  },
+  "stockagePlein": {
+    "message": "No room left for this list (8 KB per list in the browser): remove some words or exceptions."
+  },
+  "onglets": {
+    "message": "Settings sections"
+  },
+  "ongletReglages": {
+    "message": "Settings"
+  },
+  "ongletAssistant": {
+    "message": "Setup wizard"
+  },
+  "ongletAide": {
+    "message": "User guide"
+  },
+  "assistantTitre": {
+    "message": "Setup wizard"
+  },
+  "assistantAide": {
+    "message": "A few questions about your equipment, then Tamis suggests settings for you to confirm."
+  },
+  "manuel_activer": {
+    "message": "1. Turn Tamis on for a site"
+  },
+  "manuel_activer_1": {
+    "message": "Tamis does nothing on a site until you turn it on there."
+  },
+  "manuel_activer_2": {
+    "message": "On the site, click the Tamis icon, then “Turn on for this site”, and accept the access the browser asks for. Subdomains are included."
+  },
+  "manuel_activer_3": {
+    "message": "The switch next to the site name turns it off: the site is removed and access returned. The Settings tab lists all your sites."
+  },
+  "manuel_lire": {
+    "message": "2. Reading a page"
+  },
+  "manuel_lire_1": {
+    "message": "Tamis finds the rows of a list by the size they show (GB, MB…)."
+  },
+  "manuel_lire_2": {
+    "message": "Thick green frame and “★ Best choice” badge: the row that suits you best. Blue “Lightest” frame and orange “Best picture” frame: two alternatives, shown only when lighter or better looking. Hover a badge to see why."
+  },
+  "manuel_lire_3": {
+    "message": "Red edge, faded row and red label: row set aside, the label says why. Grey “Over … GB” label: row too large, never picked."
+  },
+  "manuel_lire_4": {
+    "message": "Rows are sorted: best choice first, then its alternatives, then from best to worst, too heavy rows then set-aside rows last."
+  },
+  "manuel_mots": {
+    "message": "3. Set-aside words and bonus words"
+  },
+  "manuel_mots_1": {
+    "message": "A set-aside word takes the row out of the running (e.g. CAM). A bonus word adds points without forcing the pick (e.g. VFF)."
+  },
+  "manuel_mots_2": {
+    "message": "Click a set-aside word to give it exceptions: “HDR except 2160p, 4K, UHD” sets HDR aside only when the row is not 4K. After you add a word, its exceptions panel opens by itself; Esc or Close if none are needed."
+  },
+  "manuel_mots_3": {
+    "message": "A word lives in one list only, and a row with a set-aside word is set aside even if it has bonus words. Matching ignores case and accents, on whole words."
+  },
+  "manuel_clic": {
+    "message": "4. Add words with a right-click"
+  },
+  "manuel_clic_1": {
+    "message": "Select text on the page, right-click, “Tamis”, then “Set aside rows with these words…” or “Add as bonus words…”."
+  },
+  "manuel_clic_2": {
+    "message": "The text is split at your separators (dot and space to start with): WEB-DL stays one word."
+  },
+  "manuel_clic_3": {
+    "message": "The confirmation window greys out words already there, flags those that will change list and unticks those that would set every row aside."
+  },
+  "manuel_meilleur": {
+    "message": "5. How the best pick is worked out"
+  },
+  "manuel_meilleur_1": {
+    "message": "Resolution: most points when it matches your screen; a bit fewer above (wasted space), far fewer below."
+  },
+  "manuel_meilleur_2": {
+    "message": "Source: disc or Remux, then Blu-ray, WEB, BDRip, HDLight, WEBRip, HDTV, DVD. Bonus for x265 (better picture at equal size), for HDR with a 4K screen, for your languages by rank (18, 8 then 4 points) and for each bonus word (three at most)."
+  },
+  "manuel_meilleur_3": {
+    "message": "Then points are taken off for the distance from the target size, in proportion: 100 MB more costs almost nothing, double or half costs a lot."
+  },
+  "manuel_meilleur_4": {
+    "message": "The target size depends on the screen and on “What matters most” (little space, balance, quality); you can change it, and it goes back to the recommendation when screen or priority changes. On a tie, the smaller file wins."
+  },
+  "manuel_assistant": {
+    "message": "6. The setup wizard"
+  },
+  "manuel_assistant_1": {
+    "message": "It asks a few questions about your screen, your player, your sound, your languages (up to three, ranked) and file size, then shows the proposed settings before applying them."
+  },
+  "manuel_assistant_2": {
+    "message": "What it works out stays editable: no equipment list is complete. Each box is explained in one sentence, and an unchecked value is marked “to check”."
+  },
+  "manuel_sauvegarde": {
+    "message": "7. Back up your settings"
+  },
+  "manuel_sauvegarde_1": {
+    "message": "Settings → Backup: “Export” creates a file, “Import” reads it back after you confirm."
+  },
+  "manuel_sauvegarde_2": {
+    "message": "Import replaces everything except sites: those already on stay, those in the file are added after you agree. Your settings also follow your browser account."
+  },
+  "manuel_limites": {
+    "message": "8. Known limits"
+  },
+  "manuel_limites_1": {
+    "message": "Tamis only reads the text shown: a format that isn’t written can’t be recognised."
+  },
+  "manuel_limites_2": {
+    "message": "One best choice (and its two alternatives) per page, even if it shows several lists."
+  },
+  "manuel_limites_3": {
+    "message": "Sorting only changes the display: keyboard order stays the site’s, each block of the page is sorted on its own, and an HTML table isn’t sorted."
+  },
+  "manuel_limites_4": {
+    "message": "The browser limits each list to 8 KB: about a hundred words, fewer if they have many exceptions."
+  },
+  "assistantApplique": {
+    "message": "Wizard settings applied."
+  },
+  "etape_ecran": {
+    "message": "Your screen"
+  },
+  "etape_lecteur": {
+    "message": "Your player"
+  },
+  "etape_son": {
+    "message": "Your sound"
+  },
+  "etape_langue": {
+    "message": "Your language"
+  },
+  "etape_place": {
+    "message": "File size"
+  },
+  "etape_resume": {
+    "message": "Summary"
+  },
+  "aMarque": {
+    "message": "TV brand"
+  },
+  "aAnnee": {
+    "message": "Model year"
+  },
+  "avantAnnee": {
+    "message": "Before $1"
+  },
+  "aDefinition": {
+    "message": "Screen resolution"
+  },
+  "aLogiciel": {
+    "message": "Playback software"
+  },
+  "aAppareil": {
+    "message": "Device plugged into the TV"
+  },
+  "autreMarque": {
+    "message": "Other brand"
+  },
+  "autreLogiciel": {
+    "message": "Other software"
+  },
+  "autreAppareil": {
+    "message": "Other device"
+  },
+  "appareilTele": {
+    "message": "The TV’s own app"
+  },
+  "aucuneLimite": {
+    "message": "No limit"
+  },
+  "deduitTitre": {
+    "message": "What your equipment can play (correct if needed):"
+  },
+  "cap_ecranHdr": {
+    "message": "The screen shows HDR10"
+  },
+  "cap_ecranDv": {
+    "message": "The screen shows Dolby Vision"
+  },
+  "cap_lecteurHdr": {
+    "message": "The player plays HDR10"
+  },
+  "cap_lecteurDv": {
+    "message": "The player plays Dolby Vision"
+  },
+  "cap_av1": {
+    "message": "The player plays AV1"
+  },
+  "cap_iso": {
+    "message": "The player opens disc images (ISO, BDMV)"
+  },
+  "cap_ac3": {
+    "message": "Dolby Digital sound (AC3)"
+  },
+  "cap_eac3": {
+    "message": "Dolby Digital Plus sound (E-AC3)"
+  },
+  "cap_dts": {
+    "message": "DTS sound"
+  },
+  "cap_truehd": {
+    "message": "Dolby TrueHD sound"
+  },
+  "aVerifier": {
+    "message": "to check"
+  },
+  "corrige": {
+    "message": "corrected"
+  },
+  "conversionOui": {
+    "message": "$1 converts what the device can’t play, but converting video strains the server and degrades the picture: Tamis still sets aside unplayable video formats, except 4K, which the server brings down to your screen."
+  },
+  "conversionNon": {
+    "message": "This software plays files as they are: a format the device can’t play is set aside."
+  },
+  "sonServeur": {
+    "message": "$1 converts sound effortlessly: no audio format will be set aside. These boxes are for information only."
+  },
+  "son_tv": {
+    "message": "TV speakers"
+  },
+  "son_tvAide": {
+    "message": "Sound comes from the TV itself."
+  },
+  "son_barreDolby": {
+    "message": "Dolby soundbar"
+  },
+  "son_barreDolbyAide": {
+    "message": "Plugged into the TV (ARC or eARC), without DTS."
+  },
+  "son_barreDts": {
+    "message": "Dolby and DTS soundbar or amp"
+  },
+  "son_barreDtsAide": {
+    "message": "Plugged into the TV: the TV must pass DTS through."
+  },
+  "son_ampli": {
+    "message": "Home cinema amp plugged into the player"
+  },
+  "son_ampliAide": {
+    "message": "The player goes straight to the amp: every format gets through."
+  },
+  "langue_vo": {
+    "message": "Original version"
+  },
+  "aGarder": {
+    "message": "Also keep my current words"
+  },
+  "aucun": {
+    "message": "None"
+  },
+  "precedent": {
+    "message": "Back"
+  },
+  "suivant": {
+    "message": "Next"
+  },
+  "appliquer": {
+    "message": "Apply these settings"
+  },
+  "saufGroupe": {
+    "message": "unless the row contains: $1"
+  },
+  "capAide_ecranHdr": {
+    "message": "HDR10: a brighter picture with richer colours. A screen without it shows a dull, washed-out picture."
+  },
+  "capAide_ecranDv": {
+    "message": "Dolby Vision: an enhanced HDR from Dolby. Without it, some files show wrong colours (purple, green)."
+  },
+  "capAide_lecteurHdr": {
+    "message": "HDR10: a brighter picture with richer colours. The player must be able to send it to the screen."
+  },
+  "capAide_lecteurDv": {
+    "message": "Dolby Vision: an enhanced HDR from Dolby. A player without it may show wrong colours."
+  },
+  "capAide_av1": {
+    "message": "AV1: a recent video format, more compact than x265. Older devices often can’t play it, or stutter."
+  },
+  "capAide_iso": {
+    "message": "Disc image: a full copy of a Blu-ray, with menus and extras. Very large, and few players open it."
+  },
+  "capAide_ac3": {
+    "message": "Dolby Digital: the most common 5.1 sound, played almost everywhere."
+  },
+  "capAide_eac3": {
+    "message": "Dolby Digital Plus: the modern Dolby Digital, used by streaming and often for Atmos."
+  },
+  "capAide_dts": {
+    "message": "DTS: Dolby’s rival sound, common on Blu-rays. Several brands removed it from their TVs (Samsung since 2018)."
+  },
+  "capAide_truehd": {
+    "message": "Dolby TrueHD: the lossless Blu-ray sound, often with Atmos. It needs a soundbar or amp that handles it."
+  },
+  "aVerifierAide": {
+    "message": "“to check”: no reliable source confirms it for your equipment. Tamis counts it as not playable to be safe; tick the box if your device’s spec sheet says otherwise."
+  },
+  "sommaire": {
+    "message": "Contents"
+  },
+  "apercuMarquer": {
+    "message": "Preview: set-aside rows in red and faded, with their reason; best pick framed in green."
+  },
+  "apercuCacher": {
+    "message": "Preview: set-aside rows hidden; only the others remain, best pick framed in green."
+  },
+  "capture_activer": {
+    "message": "Tamis window on a site not yet enabled, with the “Enable on this site” button (French interface)."
+  },
+  "capture_lire": {
+    "message": "File list seen by Tamis: best pick framed in green at the top, too-large rows labelled in grey, set-aside rows in red at the end (French interface)."
+  },
+  "capture_mots": {
+    "message": "Words that set a row aside and the exceptions panel for HDR: 2160p, 2160, 4K, UHD, UHDLight, 4KLight (French interface)."
+  },
+  "capture_clic": {
+    "message": "Confirmation window after a right-click: each word of the selection as a checkbox, with warnings (French interface)."
+  },
+  "capture_assistant": {
+    "message": "“Your player” step of the assistant: software, device and what the equipment can play, explained box by box (French interface)."
+  },
+  "tailleObligatoire": {
+    "message": "Enter a target size, for example 3.6."
+  },
+  "champObligatoire": {
+    "message": "required field"
+  },
+  "langues": {
+    "message": "Languages"
+  },
+  "languesAide": {
+    "message": "Your languages, from favourite to least wanted (three at most): the 1st gives 18 points, the 2nd 8, the 3rd 4. Click a language to see the words that mark it in a file name; MULTi (several tracks) is filed under “Original version”, add it to your language if, on your sites, it always includes it."
+  },
+  "explicationLangue": {
+    "message": "Language: $1."
+  },
+  "resumeLignesLibelle": {
+    "message": "rows found"
+  },
+  "resumeEcarteesLibelle": {
+    "message": "set aside"
+  },
+  "plusLeger": {
+    "message": "Lightest"
+  },
+  "meilleureImage": {
+    "message": "Best picture"
+  },
+  "reperesTitre": {
+    "message": "Words found, not set yet"
+  },
+  "reperesAide": {
+    "message": "Codes (language, quality, codec, sound) found on several rows of this page."
+  },
+  "reperesLignes": {
+    "message": "$1 rows"
+  },
+  "reperesEcarter": {
+    "message": "Set aside"
+  },
+  "reperesBonus": {
+    "message": "Bonus"
+  },
+  "reperesEcarterMot": {
+    "message": "Set aside rows with “$1”"
+  },
+  "reperesBonusMot": {
+    "message": "Add “$1” as a bonus word"
+  },
+  "ignorerMot": {
+    "message": "Ignore “$1”: it will not be suggested again"
+  },
+  "reperesPlus": {
+    "message": "Show $1 more"
+  },
+  "reperesMoins": {
+    "message": "Show less"
+  },
+  "montrerLigne": {
+    "message": "Show this row on the page"
+  },
+  "motsIgnores": {
+    "message": "Ignored words"
+  },
+  "motsIgnoresAide": {
+    "message": "Words found on a page that you chose not to see suggested again (✕ in the Tamis window). Remove one to have it suggested again."
+  },
+  "vide_ignores": {
+    "message": "No ignored word."
+  },
+  "manuel_lire_5": {
+    "message": "In the Tamis window, click the best choice or an alternative: the page scrolls to the row, which glows orange for a moment."
+  },
+  "manuel_lire_6": {
+    "message": "The lightest keeps the best choice’s definition (no 720p for a Full HD screen); the best picture stays under the maximum size."
+  },
+  "manuel_clic_4": {
+    "message": "The Tamis window also suggests words found on the page and not set yet (x264, AC3…): Set aside, Bonus, or ✕ to stop seeing it (“Ignored words” list in the settings). Only technical-looking words (a digit or two capitals) found on several rows, but not all, are suggested."
+  },
+  "langue_fr_fr": {
+    "message": "French (France)"
+  },
+  "langue_fr_qc": {
+    "message": "French (Quebec)"
+  },
+  "langue_en": {
+    "message": "English"
+  },
+  "langue_de": {
+    "message": "German"
+  },
+  "langue_es": {
+    "message": "Spanish (Spain)"
+  },
+  "langue_es_la": {
+    "message": "Spanish (Latin America)"
+  },
+  "langue_it": {
+    "message": "Italian"
+  },
+  "langue_pt_pt": {
+    "message": "Portuguese (Portugal)"
+  },
+  "langue_pt_br": {
+    "message": "Portuguese (Brazil)"
+  },
+  "langue_nl": {
+    "message": "Dutch"
+  },
+  "langue_pl": {
+    "message": "Polish"
+  },
+  "langue_ru": {
+    "message": "Russian"
+  },
+  "langue_tr": {
+    "message": "Turkish"
+  },
+  "langue_ar": {
+    "message": "Arabic"
+  },
+  "langue_ja": {
+    "message": "Japanese"
+  },
+  "langue_ko": {
+    "message": "Korean"
+  },
+  "langue_zh": {
+    "message": "Chinese"
+  },
+  "langue_hi": {
+    "message": "Hindi"
+  },
+  "langue_sv": {
+    "message": "Swedish"
+  },
+  "langue_da": {
+    "message": "Danish"
+  },
+  "langue_no": {
+    "message": "Norwegian"
+  },
+  "langue_fi": {
+    "message": "Finnish"
+  },
+  "languesAjouter": {
+    "message": "Add a language…"
+  },
+  "langueAutre": {
+    "message": "Other (I choose the words)"
+  },
+  "langueAutreNom": {
+    "message": "Language name"
+  },
+  "langueAutreNomVide": {
+    "message": "Enter the language name."
+  },
+  "languesChoisir": {
+    "message": "Choose a language from the list."
+  },
+  "languesMax": {
+    "message": "Three languages at most: remove one to add another."
+  },
+  "languesVide": {
+    "message": "No language: language does not count in the choice."
+  },
+  "langueMotsTitre": {
+    "message": "Words that mark “$1”"
+  },
+  "langueMotsAide": {
+    "message": "One of these words in the file name is enough. Common starting words, to adapt to your sites."
+  },
+  "langueAucunMot": {
+    "message": "No word: add one."
+  },
+  "langueMotExemple": {
+    "message": "E.g. VFF, GERMAN, LATINO"
+  },
+  "langueMotsDepart": {
+    "message": "Back to starting words"
+  },
+  "langueRangNom": {
+    "message": "$1. $2: show its words"
+  },
+  "languePoints": {
+    "message": "$1 points when the row is in this language"
+  },
+  "langueMonter": {
+    "message": "Move “$1” up"
+  },
+  "langueDescendre": {
+    "message": "Move “$1” down"
+  },
+  "interrupteurSite": {
+    "message": "Tamis on this site"
+  },
+  "langue_fr_be": {
+    "message": "French (Belgium)"
+  }
+}

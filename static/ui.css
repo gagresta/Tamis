@@ -1,0 +1,77 @@
+/* Tamis — fenêtre et réglages. Thème clair ou sombre selon le système. */
+:root {
+  color-scheme: light dark;
+  --fond: #fafaf9; --carte: #ffffff; --texte: #1c1917; --doux: #57534e; --bord: #d6d3d1; --survol: #f5f5f4;
+  --marque: #c2410c; --marque-survol: #9a3412; --marque-pale: #ffedd5; --marque-texte: #9a3412;
+  --vert: #15803d; --vert-pale: #dcfce7; --rouge: #b91c1c; --focus: #2563eb;
+  --bleu: #0369a1; --brun: #b45309;
+  --rayon: 12px;
+  /* 16 px de base (14/12/2026) : à 15 px, l'aide se lisait mal. */
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0c0a09; --carte: #1c1917; --texte: #f5f5f4; --doux: #a8a29e; --bord: #44403c; --survol: #292524;
+    --marque: #c2410c; --marque-survol: #9a3412; --marque-pale: #431407; --marque-texte: #fdba74;
+    --vert: #4ade80; --vert-pale: #052e16; --rouge: #f87171; --focus: #60a5fa;
+    --bleu: #38bdf8; --brun: #fbbf24;
+  }
+}
+* { box-sizing: border-box; }
+/* 14/12/2026 : le display des boutons annulait l’attribut hidden (Activer et Désactiver visibles ensemble). */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--texte); accent-color: var(--marque); caret-color: var(--marque); scrollbar-color: var(--bord) transparent; }
+::selection { background: var(--marque-pale); color: var(--marque-texte); }
+svg { flex: none; }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, .bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--bord);
+  background: transparent; color: var(--texte); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+button:hover, .bouton:hover { background: var(--survol); }
+button.principal { background: var(--marque); border-color: var(--marque); color: #fff; }
+button.principal:hover { background: var(--marque-survol); border-color: var(--marque-survol); }
+button.discret { border-color: transparent; }
+
+input[type="text"] {
+  min-height: 44px; padding: 0 .85rem; border: 1px solid var(--bord); border-radius: 10px;
+  background: var(--carte); color: var(--texte); font: inherit; min-width: 0;
+}
+input[type="text"][aria-invalid="true"] { border-color: var(--rouge); }
+.erreur { color: var(--rouge); font-size: .9375rem; margin: .35rem 0 0; min-height: 1.3em; }
+.aide { color: var(--doux); font-size: .9375rem; margin: .25rem 0 0; text-wrap: pretty; }
+
+/* Choix segmenté : des boutons radio habillés. */
+.segments { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--bord); border-radius: 999px; padding: 3px; gap: 2px; }
+.segments label { position: relative; }
+.segments input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segments span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 1rem; border-radius: 999px; font-weight: 600; color: var(--doux); }
+.segments input:checked + span { background: var(--marque-pale); color: var(--marque-texte); }
+.segments input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
+.segments label:hover span { color: var(--texte); }
+
+/* Interrupteur */
+.interrupteur { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .25rem; border: 0; border-radius: 999px; background: transparent; font-weight: 600; }
+.interrupteur .piste { width: 2.4rem; height: 1.4rem; border-radius: 999px; background: var(--bord); position: relative; transition: background .15s; flex: none; }
+.interrupteur .piste::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.interrupteur[aria-checked="true"] .piste { background: var(--marque); }
+.interrupteur[aria-checked="true"] .piste::after { transform: translateX(1rem); }
+@media (prefers-reduced-motion: reduce) { .interrupteur .piste, .interrupteur .piste::after { transition: none; } }
+
+/* Puces de liste (mots, sites, séparateurs) */
+.puces { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: .6rem 0 0; padding: 0; }
+.puces li { display: inline-flex; align-items: center; gap: .1rem; padding-left: .8rem; border: 1px solid var(--bord); border-radius: 999px; background: var(--carte); }
+.puces .valeur { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9375rem; overflow-wrap: anywhere; }
+.puces button { min-height: 36px; min-width: 36px; padding: 0; border: 0; border-radius: 50%; color: var(--doux); }
+.puces button:hover { color: var(--rouge); }
+.puces button.regle { min-height: 36px; min-width: 0; padding: 0 .2rem; border-radius: 6px; color: var(--texte); font-size: .9375rem; text-align: left; }
+.puces button.regle:hover { color: var(--marque-texte); background: none; text-decoration: underline; }
+.puces button.regle[aria-expanded="true"] { color: var(--marque-texte); }
+.puces .sauf { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--doux); font-size: .9375rem; }
+.puces .vide { padding: 0; border: 0; background: none; color: var(--doux); font-style: italic; }
+.ajout { display: flex; gap: .5rem; margin-top: .6rem; }
+.ajout input { flex: 1; }
