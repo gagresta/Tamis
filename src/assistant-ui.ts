@@ -57,7 +57,12 @@ function remplirChoix(): void {
   annees.push(['avant', t('avantAnnee', String(ANNEE_MIN))])
   remplirSelect('a-annee', annees, String(reponses.annee))
   remplirSelect('a-logiciel', LOGICIELS.map((l) => [l.id, l.nom || t('autreLogiciel')]), reponses.logiciel)
-  remplirSelect('a-appareil', APPAREILS.map((a) => [a.id, a.nom || (a.id === 'tv' ? t('appareilTele') : t('autreAppareil'))]), reponses.appareil)
+  // Noms qui changent selon la langue (« Chromecast avec Google TV » / « with ») : dans les dictionnaires (14/12/2026).
+  const traduits: Record<string, string> = {
+    'ccgtv-hd': t('appareil_ccgtv_hd'), 'ccgtv-4k': t('appareil_ccgtv_4k'), 'xiaomi-box-s-2': t('appareil_xiaomi_box_s_2'),
+    tv: t('appareilTele'),
+  }
+  remplirSelect('a-appareil', APPAREILS.map((a) => [a.id, a.nom || traduits[a.id] || t('autreAppareil')]), reponses.appareil)
   remplirSelect('a-taille-max', TAILLES_MAX.map((v) => [String(v), v === null ? t('aucuneLimite') : formaterGo(v)]), String(reponses.tailleMax))
 }
 

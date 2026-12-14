@@ -144,13 +144,13 @@ export interface Appareil {
 
 export const APPAREILS: readonly Appareil[] = [
   {
-    id: 'ccgtv-hd', nom: 'Chromecast avec Google TV (HD, 2022)', definitionMax: '1080',
+    id: 'ccgtv-hd', nom: '', definitionMax: '1080',
     hdr10: true, dolbyVision: false, av1: true, iso: false,
     ac3: 'passthrough', eac3: 'passthrough', dts: 'a_verifier', truehd: 'a_verifier',
     sources: ['https://support.google.com/chromecast/answer/3046409?hl=en', 'https://www.cnx-software.com/2022/09/23/chromecast-with-google-tv-hd-amlogic-s805x2-cpu-av1-video/'],
   },
   {
-    id: 'ccgtv-4k', nom: 'Chromecast avec Google TV (4K, 2020)', definitionMax: '2160',
+    id: 'ccgtv-4k', nom: '', definitionMax: '2160',
     hdr10: true, dolbyVision: true, av1: false, iso: false,
     ac3: 'passthrough', eac3: 'passthrough', dts: 'a_verifier', truehd: 'non',
     sources: ['https://support.google.com/chromecast/answer/3046409?hl=en', 'https://developers.google.com/cast/docs/media'],
@@ -188,7 +188,7 @@ export const APPAREILS: readonly Appareil[] = [
     sources: ['https://support.apple.com/en-us/111839', 'https://community.firecore.com/t/infuse-app-still-not-handling-atmos-format-well-on-apple-tv/53949.md'],
   },
   {
-    id: 'xiaomi-box-s-2', nom: 'Xiaomi TV Box S (2e gén.)', definitionMax: '2160',
+    id: 'xiaomi-box-s-2', nom: '', definitionMax: '2160',
     // La fiche cite « Dolby Audio » et « DTS-HD » sans dire décodé ou relayé.
     hdr10: 'a_verifier', dolbyVision: true, av1: 'a_verifier', iso: false,
     ac3: 'a_verifier', eac3: 'a_verifier', dts: 'a_verifier', truehd: 'a_verifier',

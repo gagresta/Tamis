@@ -8,8 +8,8 @@ a series from a list. On the sites you choose, it **sets aside** the rows that d
 **ranks** the rows from best to worst.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/page-sombre.webp">
-  <img src="static/aide/page-clair.webp" alt="A release list: best pick framed in green, an alternative in orange, set-aside rows faded with their reason">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/en/page-sombre.webp">
+  <img src="docs/captures/en/page-clair.webp" alt="A release list: best pick framed in green, an alternative in orange, set-aside rows faded with their reason" width="804">
 </picture>
 
 - Free, no account, no ads; **no data leaves your browser**.
@@ -22,8 +22,8 @@ a series from a list. On the sites you choose, it **sets aside** the rows that d
 
 Tamis is not on the Chrome Web Store: it installs in a few clicks from GitHub.
 
-1. Open the [**Releases**](https://github.com/gagresta/tamis/releases/latest) page and download
-   `tamis-<version>.zip`.
+1. Open the [**Releases**](https://github.com/gagresta/Tamis/releases/latest) page and download
+   `Tamis-<version>.zip`.
 2. Unzip it into a folder you will keep (Tamis reads it at every start).
 3. Open `brave://extensions` or `chrome://extensions` and turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the unzipped folder.
@@ -38,16 +38,16 @@ On install, a **wizard** asks a few questions (your TV, player, sound, languages
 proposes settings that you confirm or change.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/assistant-sombre.webp">
-  <img src="static/aide/assistant-clair.webp" alt="The setup wizard, step by step" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/en/assistant-sombre.webp">
+  <img src="docs/captures/en/assistant-clair.webp" alt="The setup wizard, step by step" width="736">
 </picture>
 
 Then, on a release site, click the Tamis icon and **Turn on for this site**. The browser asks for
 access to that site once; the switch next to the site name turns it off.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/fenetre-sombre.webp">
-  <img src="static/aide/fenetre-clair.webp" alt="The Tamis popup on a site not yet enabled" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/en/fenetre-sombre.webp">
+  <img src="docs/captures/en/fenetre-clair.webp" alt="The Tamis popup on an enabled site: best pick, alternative and words found" width="320">
 </picture>
 
 ## What Tamis does
@@ -59,8 +59,8 @@ choose to **hide** it. A word can have **exceptions**: “HDR, except 2160p, 4K,
 only when the screen can't show it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/exceptions-sombre.webp">
-  <img src="static/aide/exceptions-clair.webp" alt="A blocking word and its exceptions" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/en/exceptions-sombre.webp">
+  <img src="docs/captures/en/exceptions-clair.webp" alt="A blocking word and its exceptions" width="710">
 </picture>
 
 To add words without typing: **select text** on the page, **right-click** → **Tamis** →
@@ -68,8 +68,8 @@ To add words without typing: **select text** on the page, **right-click** → **
 spaces; duplicates and words present on every row are flagged.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/clic-droit-sombre.webp">
-  <img src="static/aide/clic-droit-clair.webp" alt="The confirmation window after a right-click" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/en/clic-droit-sombre.webp">
+  <img src="docs/captures/en/clic-droit-clair.webp" alt="The confirmation window after a right-click" width="446">
 </picture>
 
 ### Pick the best choice

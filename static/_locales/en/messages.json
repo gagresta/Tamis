@@ -901,5 +901,14 @@
   },
   "langue_fr_be": {
     "message": "French (Belgium)"
+  },
+  "appareil_ccgtv_hd": {
+    "message": "Chromecast with Google TV (HD, 2022)"
+  },
+  "appareil_ccgtv_4k": {
+    "message": "Chromecast with Google TV (4K, 2020)"
+  },
+  "appareil_xiaomi_box_s_2": {
+    "message": "Xiaomi TV Box S (2nd generation)"
   }
 }

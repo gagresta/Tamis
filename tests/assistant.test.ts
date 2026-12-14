@@ -108,3 +108,13 @@ describe('reponsesPropres', () => {
     expect(r).toMatchObject({ marque: 'autre', annee: REPONSES_DEPART.annee, definition: '2160', son: 'tv', tailleMax: null, langues: [] })
   })
 })
+
+describe('noms du matériel (14/12/2026)', () => {
+  // « Chromecast avec Google TV » s'affichait tel quel en anglais : un nom qui change selon la
+  // langue va dans les dictionnaires, la donnée ne garde que les noms de marque.
+  it('aucun mot français dans les noms de marques, logiciels et appareils', () => {
+    const noms = [...MARQUES, ...LOGICIELS, ...APPAREILS].map((x) => x.nom).filter(Boolean)
+    expect(noms.length).toBeGreaterThan(10)
+    for (const n of noms) expect(n, n).not.toMatch(/\b(avec|sans|gén|génération|télé|appli)\b|é|è/i)
+  })
+})

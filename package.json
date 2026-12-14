@@ -1,17 +1,17 @@
 {
   "name": "tamis",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "description": "Extension Chrome / Brave : marque les lignes indésirables d'une liste de versions et met en évidence le meilleur choix selon le format, la langue et la taille.",
   "license": "LicenseRef-PolyForm-Strict-1.0.0",
   "author": "Tanlong",
-  "homepage": "https://github.com/gagresta/tamis#readme",
+  "homepage": "https://github.com/gagresta/Tamis#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gagresta/tamis.git"
+    "url": "https://github.com/gagresta/Tamis.git"
   },
   "bugs": {
-    "url": "https://github.com/gagresta/tamis/issues"
+    "url": "https://github.com/gagresta/Tamis/issues"
   },
   "type": "module",
   "scripts": {

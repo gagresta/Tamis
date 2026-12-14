@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 Tanlong (https://github.com/gagresta/tamis)
+Required Notice: Copyright 2026 Tanlong (https://github.com/gagresta/Tamis)
 
 # PolyForm Strict License 1.0.0
 

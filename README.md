@@ -8,8 +8,8 @@ lignes qui ne vous conviennent pas, **met en évidence le meilleur choix** pour 
 lecteur, vos langues et la place disponible, puis **classe** les lignes du meilleur au moins bon.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/page-sombre.webp">
-  <img src="static/aide/page-clair.webp" alt="Une liste de versions : le meilleur choix encadré en vert, une alternative en orange, les lignes écartées atténuées avec leur raison">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/fr/page-sombre.webp">
+  <img src="docs/captures/fr/page-clair.webp" alt="Une liste de versions : le meilleur choix encadré en vert, une alternative en orange, les lignes écartées atténuées avec leur raison" width="804">
 </picture>
 
 - Gratuit, sans compte, sans publicité ; **aucune donnée ne quitte votre navigateur**.
@@ -20,8 +20,8 @@ lecteur, vos langues et la place disponible, puis **classe** les lignes du meill
 
 Tamis n'est pas sur le Chrome Web Store : il s'installe en quelques clics depuis GitHub.
 
-1. Ouvrez la page [**Releases**](https://github.com/gagresta/tamis/releases/latest) et téléchargez
-   `tamis-<version>.zip`.
+1. Ouvrez la page [**Releases**](https://github.com/gagresta/Tamis/releases/latest) et téléchargez
+   `Tamis-<version>.zip`.
 2. Décompressez-le dans un dossier que vous garderez (Tamis le lit à chaque démarrage).
 3. Ouvrez `brave://extensions` ou `chrome://extensions` et activez le **Mode développeur**
    (en haut à droite).
@@ -37,8 +37,8 @@ Tamis n'est pas sur le Chrome Web Store : il s'installe en quelques clics depuis
 vos langues, la taille des fichiers) et propose des réglages, que vous validez ou modifiez.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/assistant-sombre.webp">
-  <img src="static/aide/assistant-clair.webp" alt="L'assistant de configuration, étape par étape" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/fr/assistant-sombre.webp">
+  <img src="docs/captures/fr/assistant-clair.webp" alt="L'assistant de configuration, étape par étape" width="736">
 </picture>
 
 Ensuite, sur la page d'un site de versions, cliquez sur l'icône de Tamis puis sur
@@ -46,8 +46,8 @@ Ensuite, sur la page d'un site de versions, cliquez sur l'icône de Tamis puis s
 à côté du nom du site l'éteint.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/fenetre-sombre.webp">
-  <img src="static/aide/fenetre-clair.webp" alt="La fenêtre de Tamis sur un site pas encore activé" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/fr/fenetre-sombre.webp">
+  <img src="docs/captures/fr/fenetre-clair.webp" alt="La fenêtre de Tamis sur un site activé : meilleur choix, alternative et mots repérés" width="320">
 </picture>
 
 ## Ce que fait Tamis
@@ -59,8 +59,8 @@ la raison (« Écarté : CAM »). Vous pouvez aussi choisir de la **cacher**. Un
 **exceptions** : « HDR, sauf 2160p, 4K, UHD » écarte le HDR seulement quand l'écran ne le lit pas.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/exceptions-sombre.webp">
-  <img src="static/aide/exceptions-clair.webp" alt="Un mot qui écarte et ses exceptions" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/fr/exceptions-sombre.webp">
+  <img src="docs/captures/fr/exceptions-clair.webp" alt="Un mot qui écarte et ses exceptions" width="710">
 </picture>
 
 Pour ajouter des mots sans les taper : **sélectionnez du texte** dans la page, **clic droit** →
@@ -69,8 +69,8 @@ découpé aux points et aux espaces ; les doublons et les mots présents sur tou
 signalés.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="static/aide/clic-droit-sombre.webp">
-  <img src="static/aide/clic-droit-clair.webp" alt="La fenêtre de confirmation après un clic droit" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/captures/fr/clic-droit-sombre.webp">
+  <img src="docs/captures/fr/clic-droit-clair.webp" alt="La fenêtre de confirmation après un clic droit" width="446">
 </picture>
 
 ### Désigner le meilleur choix
