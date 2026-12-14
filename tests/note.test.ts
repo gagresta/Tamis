@@ -21,19 +21,23 @@ const CAPTURE = [
 ]
 
 describe('analyser', () => {
+  const L = DEFAUTS
   it('reconnaît définition, source, codec et HDR', () => {
-    const a = analyser(CAPTURE[5]!, [])
-    expect(a).toMatchObject({ definition: 2160, source: 'light', efficace: true, hdr: true, av1: false })
+    const a = analyser(CAPTURE[5]!, L)
+    expect(a).toMatchObject({ definition: 2160, hdr: true })
+    expect(a.source?.element.id).toBe('light')
+    expect(a.codec).toMatchObject({ mot: 'x265', rang: 0 })
     expect(a.tailleGo).toBeCloseTo(10.82)
   })
-  it('distingue disque, remux, web et webrip', () => {
-    expect(analyser(CAPTURE[6]!, []).source).toBe('disque')
-    expect(analyser(CAPTURE[7]!, []).source).toBe('remux')
-    expect(analyser('Film WEB-DL 1080p', []).source).toBe('web')
-    expect(analyser('Film WEBRip 720p', []).source).toBe('webrip')
+  it('distingue remux (disque complet compris), web et webrip', () => {
+    // Depuis le 14/12/2026, le disque complet est rangé avec le remux.
+    expect(analyser(CAPTURE[6]!, L).source?.element.id).toBe('remux')
+    expect(analyser(CAPTURE[7]!, L).source?.element.id).toBe('remux')
+    expect(analyser('Film WEB-DL 1080p', L).source?.element.id).toBe('web')
+    expect(analyser('Film WEBRip 720p', L).source?.element.id).toBe('webrip')
   })
   it('reste neutre sur un texte vide', () => {
-    expect(analyser('', ['VFF'])).toEqual({ definition: null, source: null, efficace: false, hdr: false, av1: false, bonus: [], tailleGo: null })
+    expect(analyser('', { ...L, preferes: ['VFF'] })).toEqual({ definition: null, source: null, codec: null, hdr: false, bonus: [], tailleGo: null })
   })
 })
 

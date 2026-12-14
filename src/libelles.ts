@@ -1,12 +1,14 @@
 import type { Analyse, Note, Verdict } from './core/note'
+import { nomElement } from './classement-ui'
 import { formaterGo, t } from './i18n'
 
 /** « Blu-ray · 1080p · x265 · 10,4 Go » */
 export function resume(a: Analyse): string {
   const parts: string[] = []
-  if (a.source) parts.push(t(`source_${a.source}`))
+  if (a.source) parts.push(nomElement('sources', a.source.element))
   if (a.definition) parts.push(`${a.definition}p`)
-  if (a.efficace) parts.push(a.av1 ? 'AV1' : 'x265')
+  // Le mot tel qu'écrit dans la ligne (« x264 », « HEVC ») : c'est ce que l'utilisateur reconnaît.
+  if (a.codec) parts.push(a.codec.mot)
   if (a.hdr) parts.push('HDR')
   if (a.tailleGo !== null) parts.push(formaterGo(a.tailleGo))
   return parts.join(' · ') || t('formatInconnu')

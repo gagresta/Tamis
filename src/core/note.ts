@@ -1,21 +1,18 @@
 import type { Ecran, Priorite, Reglages, RegleMot } from './reglages'
+import { POINTS_SOURCE_INCONNUE, pointsCodec, pointsSource, trouverCodec, trouverSource, type Trouve } from './formats'
 import { POINTS_RANG, type LangueChoisie } from './langues'
 import { contientMot, normaliser } from './texte'
 import { lireTailleGo } from './taille'
 
 export type Definition = 2160 | 1080 | 720 | 480
-export type Source =
-  | 'disque' | 'remux' | 'light' | 'bdrip' | 'bluray'
-  | 'webrip' | 'web' | 'hdtv' | 'dvd' | 'cam'
 
 export interface Analyse {
   definition: Definition | null
-  source: Source | null
-  /** x265 / HEVC / AV1 : meilleure image à taille égale. */
-  efficace: boolean
+  /** Source reconnue parmi celles de l'utilisateur, avec son rang. */
+  source: Trouve | null
+  /** Codec reconnu parmi ceux de l'utilisateur, avec son rang. */
+  codec: Trouve | null
   hdr: boolean
-  /** Pour l'affichage seulement (« AV1 » au lieu de « x265 ») : l'écarter passe par les mots. */
-  av1: boolean
   bonus: string[]
   tailleGo: number | null
 }
@@ -32,21 +29,6 @@ export interface Note {
   retenue: boolean
 }
 
-// Ordre du plus précis au plus vague (14/12/2026) : « 2160p BLURAY 4KLight » est un
-// réencodage léger, pas un Blu-ray complet ; « web » seul doit passer après « webrip ».
-export const SOURCES: readonly [Source, readonly string[]][] = [
-  ['disque', ['iso', 'bdmv', 'complete bluray', 'full bluray', 'full iso']],
-  ['remux', ['remux']],
-  ['light', ['hdlight', 'uhdlight', '4klight', 'light', 'mhd']],
-  ['bdrip', ['bdrip', 'brrip']],
-  ['bluray', ['bluray', 'blu ray']],
-  ['webrip', ['webrip']],
-  ['web', ['web dl', 'webdl', 'web']],
-  ['hdtv', ['hdtv']],
-  ['dvd', ['dvdrip', 'dvd', 'dvdr']],
-  ['cam', ['cam', 'hdcam', 'ts', 'telesync', 'tc']],
-]
-
 export const DEFINITIONS: readonly [Definition, readonly string[]][] = [
   [2160, ['2160p', '2160', '4k', 'uhd', 'uhdlight', '4klight']],
   [1080, ['1080p', '1080i', '1080', 'fhd']],
@@ -54,15 +36,7 @@ export const DEFINITIONS: readonly [Definition, readonly string[]][] = [
   [480, ['576p', '480p', 'sd', 'dvdrip', 'dvd']],
 ]
 
-export const EFFICACES = ['x265', 'h265', 'h 265', 'hevc', 'av1']
 const HDR = ['hdr', 'hdr10', 'hdr10plus', 'dv', 'dovi', 'dolby vision']
-
-/** Points de la source : du disque complet au film filmé en salle. */
-export const POINTS_SOURCE: Record<Source, number> = {
-  disque: 25, remux: 25, bluray: 22, web: 18, bdrip: 15,
-  light: 14, webrip: 12, hdtv: 8, dvd: 6, cam: 0,
-}
-const POINTS_SOURCE_INCONNUE = 10
 
 /** Taille conseillée d'un film d'environ deux heures selon l'écran. */
 export const TAILLE_CONSEILLEE: Record<Ecran, number> = { 2160: 16, 1080: 6, 720: 2.5 }
@@ -87,15 +61,17 @@ function premier<T>(n: string, table: readonly [T, readonly string[]][]): T | nu
   return null
 }
 
-export function analyser(texte: string, preferes: readonly string[]): Analyse {
+/** Ce que l'analyse lit des réglages : les listes de l'utilisateur. */
+export type ListesAnalyse = Pick<Reglages, 'preferes' | 'codecs' | 'sources'>
+
+export function analyser(texte: string, r: ListesAnalyse): Analyse {
   const n = normaliser(texte)
   return {
     definition: premier(n, DEFINITIONS),
-    source: premier(n, SOURCES),
-    efficace: EFFICACES.some((m) => contientMot(n, m)),
-    av1: contientMot(n, 'av1'),
+    source: trouverSource(n, r.sources),
+    codec: trouverCodec(n, r.codecs),
     hdr: HDR.some((m) => contientMot(n, m)),
-    bonus: preferes.filter((m) => contientMot(n, m)),
+    bonus: r.preferes.filter((m) => contientMot(n, m)),
     tailleGo: lireTailleGo(texte),
   }
 }
@@ -119,7 +95,7 @@ function motDeLangue(texteNormalise: string, l: LangueChoisie): string | null {
 }
 
 export function noter(texte: string, r: Reglages): Note {
-  const analyse = analyser(texte, r.preferes)
+  const analyse = analyser(texte, r)
   const n = normaliser(texte)
   // Chaque langue compte une fois, à son rang ; une ligne peut en porter plusieurs (MULTi VFF).
   const langues = r.langues.map((l) => motDeLangue(n, l))
@@ -128,9 +104,9 @@ export function noter(texte: string, r: Reglages): Note {
   const { poids } = PRIORITES[r.priorite]
   const qualite =
     pointsDefinition(analyse.definition, r.ecran) +
-    (analyse.source ? POINTS_SOURCE[analyse.source] : POINTS_SOURCE_INCONNUE) +
-    (analyse.efficace ? 5 : 0) +
-    (analyse.hdr && r.ecran === '2160' ? 4 : 0) +
+    (analyse.source ? pointsSource(analyse.source.rang) : POINTS_SOURCE_INCONNUE) +
+    (analyse.codec ? pointsCodec(analyse.codec.rang) : 0) +
+    (analyse.hdr && r.ecran === '2160' && r.hdr4k ? 4 : 0) +
     Math.min(analyse.bonus.length, BONUS_MAX) * 6 +
     pointsLangues
   // Taille inconnue : comptée comme le double de l'idéal, ni favorisée ni écartée.

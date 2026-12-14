@@ -90,3 +90,23 @@ describe('verifierVersion', () => {
     expect(pastille).toBe('')
   })
 })
+
+describe('fréquence de vérification (14/12/2026)', () => {
+  it('chaque semaine par défaut : pas de nouvelle demande deux jours plus tard', async () => {
+    fetchFaux.mockResolvedValue({ ok: true, json: async () => reponse('v0.9.0') })
+    const { verifierVersion } = await import('../src/maj')
+    await verifierVersion()
+    local['versionVerifiee'] = Date.now() - 2 * 24 * 60 * 60 * 1000
+    await verifierVersion()
+    expect(fetchFaux).toHaveBeenCalledTimes(1)
+  })
+  it('chaque jour : nouvelle demande deux jours plus tard', async () => {
+    sync = { frequenceVersion: 'jour' }
+    fetchFaux.mockResolvedValue({ ok: true, json: async () => reponse('v0.9.0') })
+    const { verifierVersion } = await import('../src/maj')
+    await verifierVersion()
+    local['versionVerifiee'] = Date.now() - 2 * 24 * 60 * 60 * 1000
+    await verifierVersion()
+    expect(fetchFaux).toHaveBeenCalledTimes(2)
+  })
+})

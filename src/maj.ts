@@ -24,16 +24,17 @@ export async function afficherPastille(): Promise<void> {
   await chrome.action.setTitle({ title: d ? t('versionDisponible', d.version) : t('nom') })
 }
 
-/** Demande à GitHub la dernière version publiée, une fois par jour au plus (sauf force). */
+/** Demande à GitHub la dernière version publiée, au rythme choisi (sauf force). */
 export async function verifierVersion(force = false): Promise<void> {
-  if (!(await lireReglages()).avisVersion) {
+  const reglages = await lireReglages()
+  if (!reglages.avisVersion) {
     await chrome.storage.local.remove([CLE_DISPO])
     await afficherPastille()
     return
   }
   const lu = await chrome.storage.local.get(CLE_DATE)
   const date = typeof lu[CLE_DATE] === 'number' ? (lu[CLE_DATE] as number) : null
-  if (force || doitVerifier(date, Date.now())) {
+  if (force || doitVerifier(date, Date.now(), reglages.frequenceVersion)) {
     try {
       // Aucun cookie ni identifiant : seule l'adresse IP est vue par GitHub, comme pour toute page.
       const rep = await fetch(ADRESSE_DERNIERE, {
@@ -42,7 +43,7 @@ export async function verifierVersion(force = false): Promise<void> {
       })
       if (rep.ok) await chrome.storage.local.set({ [CLE_DISPO]: lireReponse(await rep.json()) })
     } catch {
-      // Hors ligne ou GitHub indisponible : on réessaiera demain, sans gêner l'utilisateur.
+      // Hors ligne ou GitHub indisponible : on réessaiera à la prochaine échéance, sans gêner l'utilisateur.
     }
     await chrome.storage.local.set({ [CLE_DATE]: Date.now() })
   }

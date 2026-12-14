@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { POINTS_SOURCE } from '../src/core/note'
+import { CODECS, SOURCES } from '../src/core/formats'
 import { IDS_CATALOGUE } from '../src/core/langues'
 
 const lire = (p: string) => readFileSync(p, 'utf8')
@@ -27,13 +27,17 @@ for (const f of sources) {
 
 // Clés construites dynamiquement (`source_${…}` etc.) : familles complètes attendues.
 const familles = [
-  ...Object.keys(POINTS_SOURCE).map((s) => `source_${s}`),
+  ...Object.keys(SOURCES.catalogue).map((s) => `source_${s}`),
+  ...Object.keys(CODECS.catalogue).map((c) => `codec_${c}`),
+  // Textes de l'éditeur de liste classée, construits à partir du genre (14/12/2026).
+  ...['langues', 'codecs', 'sources'].flatMap((g) => ['Ajouter', 'Autre', 'AutreNom', 'AutreNomVide', 'Choisir', 'Max', 'Vide', 'MotsAide', 'MotExemple'].map((s) => `${g}${s}`)),
+  ...['jour', 'semaine', 'mois'].map((f) => `frequence_${f}`),
   ...['bloques', 'preferes'].flatMap((l) => [`menu_${l}`, `confTitre_${l}`, `confAide_${l}`, ...['present', 'autreListe', 'partout'].map((e) => `confEtat_${e}_${l}`)]),
   ...['sites', 'bloques', 'preferes', 'separateurs', 'exceptions', 'ignores'].map((l) => `vide_${l}`),
   ...['taille', 'json', 'format', 'version', 'lecture'].map((e) => `importErreur_${e}`),
   ...['ecran', 'lecteur', 'son', 'langue', 'place', 'resume'].map((e) => `etape_${e}`),
   ...IDS_CATALOGUE.map((l) => `langue_${l.replace(/-/g, '_')}`),
-  ...['ecranHdr', 'ecranDv', 'lecteurHdr', 'lecteurDv', 'av1', 'iso', 'ac3', 'eac3', 'dts', 'truehd'].flatMap((c) => [`cap_${c}`, `capAide_${c}`]),
+  ...['ecranHdr', 'ecranDv', 'lecteurHdr', 'lecteurDv', 'hevc', 'av1', 'iso', 'ac3', 'eac3', 'dts', 'truehd'].flatMap((c) => [`cap_${c}`, `capAide_${c}`]),
 ]
 
 describe('traductions', () => {

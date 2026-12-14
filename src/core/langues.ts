@@ -1,4 +1,4 @@
-import { normaliser } from './texte'
+import { duCatalogue, elementsPropres, motsDe, type ElementClasse, type Famille } from './classement'
 
 /**
  * Langues d'un fichier (14/12/2026, revu le même jour) : chaque utilisateur classe jusqu'à
@@ -6,13 +6,7 @@ import { normaliser } from './texte'
  * un catalogue de départ, des mots modifiables, et « Autre » pour une langue absente.
  * Fichier à part : la notation et les réglages en dépendent sans dépendre l'un de l'autre.
  */
-export interface LangueChoisie {
-  /** Identifiant du catalogue, ou « autre-1 »… pour une langue créée par l'utilisateur. */
-  id: string
-  /** Nom donné par l'utilisateur, seulement pour une langue « autre ». */
-  nom?: string
-  mots: string[]
-}
+export type LangueChoisie = ElementClasse
 
 /**
  * Mots de départ, les plus vus dans les noms de fichiers (modifiables par chacun).
@@ -52,44 +46,12 @@ export const IDS_CATALOGUE = Object.keys(CATALOGUE)
 
 /** Points par rang : la première langue pèse plus qu'un mot bonus. */
 export const POINTS_RANG = [18, 8, 4] as const
-export const LIMITES_LANGUES = { langues: POINTS_RANG.length, mots: 15, motLongueur: 40, nomLongueur: 40 } as const
-
-const AUTRE = /^autre-[1-9]$/
-
-function motsPropres(valeur: unknown): string[] {
-  if (!Array.isArray(valeur)) return []
-  const vus = new Set<string>()
-  const sortie: string[] = []
-  for (const v of valeur) {
-    if (typeof v !== 'string') continue
-    const mot = v.trim()
-    const cle = normaliser(mot)
-    if (!cle || mot.length > LIMITES_LANGUES.motLongueur || vus.has(cle)) continue
-    vus.add(cle)
-    sortie.push(mot)
-    if (sortie.length >= LIMITES_LANGUES.mots) break
-  }
-  return sortie
-}
+/** Trois langues au plus : une par rang qui donne des points. */
+export const LANGUES: Famille = { catalogue: CATALOGUE, max: POINTS_RANG.length, mots: 15, motLongueur: 40, nomLongueur: 40 }
 
 /** Liste sûre à partir de n'importe quelle valeur : identifiants connus, sans doublon, trois au plus. */
 export function languesPropres(valeur: unknown): LangueChoisie[] {
-  if (!Array.isArray(valeur)) return []
-  const sortie: LangueChoisie[] = []
-  for (const v of valeur) {
-    if (!v || typeof v !== 'object') continue
-    const b = v as Record<string, unknown>
-    const id = typeof b.id === 'string' ? b.id : ''
-    if (sortie.some((l) => l.id === id)) continue
-    if (Object.hasOwn(CATALOGUE, id)) {
-      sortie.push({ id, mots: Array.isArray(b.mots) ? motsPropres(b.mots) : [...CATALOGUE[id]!] })
-    } else if (AUTRE.test(id)) {
-      const nom = typeof b.nom === 'string' ? b.nom.trim().slice(0, LIMITES_LANGUES.nomLongueur) : ''
-      if (nom) sortie.push({ id, nom, mots: motsPropres(b.mots) })
-    }
-    if (sortie.length >= LIMITES_LANGUES.langues) break
-  }
-  return sortie
+  return elementsPropres(valeur, LANGUES)
 }
 
 /** Réglages d'avant cette version (une préférée, une secondaire parmi trois) : même choix. */
@@ -101,17 +63,8 @@ export function depuisAnciennes(preferee: unknown, secondaire: unknown): LangueC
 
 /** Langue de départ ajoutée depuis le catalogue, avec ses mots courants. */
 export function langueDuCatalogue(id: string): LangueChoisie | null {
-  const mots = Object.hasOwn(CATALOGUE, id) ? CATALOGUE[id] : undefined
-  return mots ? { id, mots: [...mots] } : null
-}
-
-/** Prochain identifiant libre pour une langue « autre ». */
-export function idAutreLibre(langues: readonly LangueChoisie[]): string | null {
-  for (let i = 1; i <= 9; i++) if (!langues.some((l) => l.id === `autre-${i}`)) return `autre-${i}`
-  return null
+  return duCatalogue(id, LANGUES)
 }
 
 /** Tous les mots de langue choisis : ni mots bonus, ni mots repérés. */
-export function motsDesLangues(langues: readonly LangueChoisie[]): string[] {
-  return langues.flatMap((l) => l.mots)
-}
+export const motsDesLangues = motsDe

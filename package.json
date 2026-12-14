@@ -1,6 +1,6 @@
 {
   "name": "tamis",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "description": "Extension Chrome / Brave : marque les lignes indésirables d'une liste de versions et met en évidence le meilleur choix selon le format, la langue et la taille.",
   "license": "LicenseRef-PolyForm-Strict-1.0.0",

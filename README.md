@@ -86,11 +86,17 @@ Chaque ligne restante reçoit des points selon :
 | Critère | Points |
 | --- | --- |
 | Définition égale à celle de l'écran | 60 (au-dessus : 52 ; un cran en dessous : 35 ; deux : 15) |
-| Source | Remux ou disque 25, Blu-ray 22, WEB 18, BDRip 15, Light 14, WEBRip 12, HDTV 8, DVD 6, caméra 0 |
-| x265 / HEVC | +5 |
-| HDR (seulement avec un écran 4K) | +4 |
+| Source, selon votre ordre | 25 pour la 1re, puis 3 de moins à chaque rang ; source inconnue 10 |
+| Codec, selon votre ordre | +6, +4, +2 |
+| HDR (écran 4K, réglage « Favoriser le HDR ») | +4 |
 | Vos langues, par rang | +18, +8, +4 |
 | Chaque mot bonus (trois au plus) | +6 |
+
+**Codecs** et **sources** se classent comme les langues, avec les flèches ↑ ↓. Au départ :
+H.265 (x265), H.264 (x264), AV1 pour les codecs ; Remux, Blu-ray, WEB, BDRip, HDLight, WEBRip,
+HDTV, DVD, caméra pour les sources. Chacun peut modifier les mots de chaque élément, en ajouter
+depuis le catalogue (VC-1, MPEG-2, XviD, VP9, H.266…) ou créer le sien avec « Autre » ; l'assistant
+classe les codecs d'après le lecteur.
 
 Puis Tamis retire des points selon l'écart à la **taille visée** : 100 Mo de plus ne coûtent
 presque rien, le double coûte autant que la moitié. Une ligne au-dessus de votre **taille
@@ -126,8 +132,8 @@ Le **mode d'emploi** complet, illustré, est dans l'extension : fenêtre de Tami
 
 - Tamis ne lit que le texte des pages des sites que vous avez activés, et seulement pour les marquer.
 - Rien n'est envoyé nulle part : pas de serveur, pas de statistiques, pas de publicité.
-- Seule exception, désactivable (Réglages → Mises à jour) : une fois par jour au plus, Tamis demande
-  à GitHub le numéro de la dernière version publiée. Aucun réglage, site ni page visitée n'est
+- Seule exception, désactivable (Réglages → Mises à jour) : chaque jour, semaine ou mois selon
+  votre choix (chaque semaine au départ), Tamis demande à GitHub le numéro de la dernière version publiée. Aucun réglage, site ni page visitée n'est
   envoyé.
 - L'accès à un site se rend quand vous le désactivez.
 

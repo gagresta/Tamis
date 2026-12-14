@@ -117,7 +117,17 @@
       <p class="aide mention-requis"><span aria-hidden="true">*</span> <span data-i18n="champObligatoire"></span></p>
       <h3 data-i18n="langues"></h3>
       <p class="aide" data-i18n="languesAide"></p>
-      <div id="langues-editeur" class="editeur-langues"></div>
+      <div id="langues-editeur" class="editeur-classe"></div>
+      <h3 data-i18n="codecs"></h3>
+      <p class="aide" data-i18n="codecsAide"></p>
+      <div id="codecs-editeur" class="editeur-classe"></div>
+      <h3 data-i18n="sources"></h3>
+      <p class="aide" data-i18n="sourcesAide"></p>
+      <div id="sources-editeur" class="editeur-classe"></div>
+      <div class="cases">
+        <label><input type="checkbox" id="hdr4k"><span data-i18n="hdr4k"></span></label>
+      </div>
+      <p class="aide" data-i18n="hdr4kAide"></p>
       <h3 data-i18n="motsBonus"></h3>
       <p class="aide" data-i18n="motsBonusAide"></p>
       <ul class="puces" id="preferes"></ul>
@@ -149,6 +159,14 @@
         <label><input type="checkbox" id="avis-version"><span data-i18n="avisVersion"></span></label>
       </div>
       <p class="aide" id="aide-version"></p>
+      <fieldset class="choix" id="frequence">
+        <legend><h3 data-i18n="frequenceVersion"></h3></legend>
+        <div class="radios">
+          <label><input type="radio" name="frequenceVersion" value="jour"><span data-i18n="frequence_jour"></span></label>
+          <label><input type="radio" name="frequenceVersion" value="semaine"><span data-i18n="frequence_semaine"></span></label>
+          <label><input type="radio" name="frequenceVersion" value="mois"><span data-i18n="frequence_mois"></span></label>
+        </div>
+      </fieldset>
     </section>
     <section aria-labelledby="t-sauvegarde">
       <h2 id="t-sauvegarde" data-i18n="sauvegarde"></h2>
@@ -191,7 +209,7 @@
             <div class="champ"><label for="a-appareil" data-i18n="aAppareil"></label><select id="a-appareil"></select></div>
           </div>
           <p class="aide" id="a-conversion"></p>
-          <div class="deduit" data-capacites="lecteurHdr lecteurDv av1 iso"></div>
+          <div class="deduit" data-capacites="lecteurHdr lecteurDv hevc av1 iso"></div>
         </fieldset>
 
         <fieldset class="etape" data-etape="son" hidden>
@@ -209,7 +227,7 @@
         <fieldset class="etape" data-etape="langue" hidden>
           <legend><h3 data-i18n="etape_langue"></h3></legend>
           <p class="aide" data-i18n="languesAide"></p>
-          <div id="a-langues-editeur" class="editeur-langues"></div>
+          <div id="a-langues-editeur" class="editeur-classe"></div>
         </fieldset>
 
         <fieldset class="etape" data-etape="place" hidden>
@@ -320,6 +338,7 @@
         <li data-i18n="manuel_meilleur_2"></li>
         <li data-i18n="manuel_meilleur_3"></li>
         <li data-i18n="manuel_meilleur_4"></li>
+        <li data-i18n="manuel_meilleur_5"></li>
       </ul>
     </section>
     <section aria-labelledby="m-assistant">

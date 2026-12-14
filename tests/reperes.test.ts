@@ -15,10 +15,10 @@ describe('mots repérés', () => {
   it('propose les mots techniques présents sur plusieurs lignes, du plus fréquent au moins fréquent', () => {
     expect(mots.slice(0, 2).sort()).toEqual(['AAC', 'AC3'].sort())
     expect(mots).toContain('MULTi')
-    expect(mots).toContain('x264')
   })
   it('ignore le titre, l’interface du site et ce que Tamis comprend déjà', () => {
-    for (const m of ['Green', 'Mile', 'Révéler', 'Go', '1080p', 'x265', 'WEB', 'BluRay', 'HDLight']) expect(mots).not.toContain(m)
+    // x264 et x265 sont des codecs de la liste depuis le 14/12/2026 : Tamis les comprend.
+    for (const m of ['Green', 'Mile', 'Révéler', 'Go', '1080p', 'x264', 'x265', 'WEB', 'BluRay', 'HDLight']) expect(mots).not.toContain(m)
   })
   it('ignore un mot présent sur une seule ligne', () => {
     expect(mots).not.toContain('10bit')

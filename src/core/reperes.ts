@@ -1,4 +1,6 @@
-import { DEFINITIONS, EFFICACES, SOURCES } from './note'
+import { motsDe } from './classement'
+import { CODECS, SOURCES } from './formats'
+import { DEFINITIONS } from './note'
 import { CATALOGUE, motsDesLangues } from './langues'
 import { decouper } from './mots'
 import type { Reglages } from './reglages'
@@ -14,7 +16,9 @@ export interface MotRepere {
 export const REPERES_MAX = 30
 
 /** Ce que Tamis comprend déjà dans sa note : inutile de le proposer. */
-const CONNUS = new Set([...DEFINITIONS, ...SOURCES].flatMap(([, mots]) => mots).concat(EFFICACES).map(normaliser))
+const CONNUS = new Set(
+  [...DEFINITIONS.flatMap(([, mots]) => mots), ...Object.values(CODECS.catalogue).flat(), ...Object.values(SOURCES.catalogue).flat()].map(normaliser),
+)
 
 /**
  * Codifications des noms de films et de séries : langues, qualités, codecs, son, HDR
@@ -59,6 +63,8 @@ export function motsReperes(textes: readonly string[], r: Reglages): MotRepere[]
     ...r.preferes,
     ...r.ignores,
     ...motsDesLangues(r.langues),
+    ...motsDe(r.codecs),
+    ...motsDe(r.sources),
   ]
   const exclus = new Set([...regles.map(normaliser), ...CONNUS])
   const compte = new Map<string, MotRepere>()

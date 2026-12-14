@@ -85,11 +85,16 @@ Each remaining row scores points for:
 | Criterion | Points |
 | --- | --- |
 | Definition equal to the screen's | 60 (above: 52; one step below: 35; two: 15) |
-| Source | Remux or disc 25, Blu-ray 22, WEB 18, BDRip 15, Light 14, WEBRip 12, HDTV 8, DVD 6, camera 0 |
-| x265 / HEVC | +5 |
-| HDR (only with a 4K screen) | +4 |
+| Source, in your order | 25 for the 1st, then 3 fewer at each rank; unknown source 10 |
+| Codec, in your order | +6, +4, +2 |
+| HDR (4K screen, “Favour HDR” setting) | +4 |
 | Your languages, by rank | +18, +8, +4 |
 | Each bonus word (three at most) | +6 |
+
+**Codecs** and **sources** are ranked like languages, with the ↑ ↓ arrows. At first: H.265 (x265),
+H.264 (x264), AV1 for codecs; Remux, Blu-ray, WEB, BDRip, HDLight, WEBRip, HDTV, DVD, camera for
+sources. Everyone can edit each item's words, add more from the catalogue (VC-1, MPEG-2, XviD,
+VP9, H.266…) or create their own with “Other”; the assistant ranks codecs from the player.
 
 Tamis then removes points by the distance to the **target size**: 100 MB more costs almost
 nothing, double costs as much as half. A row above your **maximum size** is never chosen.
@@ -120,7 +125,8 @@ The full illustrated **user guide** is inside the extension: Tamis popup → **U
 
 - Tamis only reads the text of pages on the sites you enabled, only to mark them.
 - Nothing is sent anywhere: no server, no analytics, no ads.
-- One exception, which can be turned off (Settings → Updates): at most once a day, Tamis asks
+- One exception, which can be turned off (Settings → Updates): every day, week or month as you
+  choose (every week at first), Tamis asks
   GitHub for the latest published version number. No setting, site or visited page is sent.
 - Access to a site is returned when you disable it.
 

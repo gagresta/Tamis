@@ -1,3 +1,5 @@
+import { CODECS, sourcesDepart } from './formats'
+import { depuisCatalogue, estAutre, type ElementClasse } from './classement'
 import { depuisAnciennes, languesPropres, type LangueChoisie } from './langues'
 import { tailleConseillee } from './note'
 import { APPAREILS, LOGICIELS, MARQUES, valeurEn, type Audio, type Etat } from './materiel'
@@ -28,6 +30,7 @@ export interface Capacites {
   /** Lecteur */
   lecteurHdr: Etat
   lecteurDv: Etat
+  hevc: Etat
   av1: Etat
   iso: Etat
   /** Son : lu par le lecteur ou par ce qui est branché derrière. */
@@ -38,7 +41,7 @@ export interface Capacites {
 }
 export type Capacite = keyof Capacites
 export const CAPACITES_ECRAN: readonly Capacite[] = ['ecranHdr', 'ecranDv']
-export const CAPACITES_LECTEUR: readonly Capacite[] = ['lecteurHdr', 'lecteurDv', 'av1', 'iso']
+export const CAPACITES_LECTEUR: readonly Capacite[] = ['lecteurHdr', 'lecteurDv', 'hevc', 'av1', 'iso']
 export const CAPACITES_SON: readonly Capacite[] = ['ac3', 'eac3', 'dts', 'truehd']
 
 /**
@@ -98,6 +101,7 @@ export function deduire(r: Reponses): Capacites {
     ecranDv: quatreK ? valeurEn(m.dolbyVision, r.annee) : false,
     lecteurHdr: surTele ? true : a.hdr10,
     lecteurDv: surTele ? true : a.dolbyVision,
+    hevc: a.hevc,
     av1: a.av1,
     // Kodi et VLC ouvrent eux-mêmes les images de disque, quel que soit l'appareil.
     iso: l.iso ? true : a.iso,
@@ -117,6 +121,23 @@ const CAMERA = ['CAM', 'HDCAM', 'TS', 'TELESYNC', 'TC']
 const HDR = ['HDR', 'HDR10', 'HDR10Plus']
 const DV = ['DV', 'DoVi', 'Dolby Vision']
 const DISQUE = ['ISO', 'BDMV', 'COMPLETE BLURAY', 'FULL BLURAY']
+
+/**
+ * Codecs classés d'après le lecteur (14/12/2026), pour qui ne connaît pas ces noms : le
+ * H.265 donne la même image dans un fichier plus petit, il passe en tête quand le lecteur
+ * le lit ; sinon le H.264, lu partout. L'AV1 suit s'il est lu (sinon il est écarté par les
+ * mots). Les codecs ajoutés à la main sont gardés à la fin si l'on garde ses réglages.
+ */
+export function codecsProposes(c: Capacites, actuels: readonly ElementClasse[], garder: boolean): ElementClasse[] {
+  const ids = lu(c.hevc) ? ['h265', 'h264'] : ['h264', 'h265']
+  if (lu(c.av1)) ids.push('av1')
+  const proposes = depuisCatalogue(ids, CODECS).map((e) => {
+    const deja = garder ? actuels.find((x) => x.id === e.id) : undefined
+    return deja ? { ...e, mots: [...deja.mots] } : e
+  })
+  const enPlus = garder ? actuels.filter((x) => estAutre(x.id)).map((x) => ({ ...x, mots: [...x.mots] })) : []
+  return [...proposes, ...enPlus]
+}
 
 /** Définition retenue : celle de l'écran, plafonnée par le lecteur. */
 export function definitionRetenue(r: Reponses): Ecran {
@@ -158,6 +179,11 @@ export function proposer(r: Reponses, c: Capacites, actuels: Reglages): Reglages
     // sinon ils compteraient deux fois.
     preferes: r.garder ? actuels.preferes : [],
     langues: r.langues.map((l) => ({ ...l, mots: [...l.mots] })),
+    codecs: codecsProposes(c, actuels.codecs, r.garder),
+    // Les sources ne dépendent pas du matériel : l'ordre de chacun est gardé s'il le souhaite.
+    sources: r.garder ? actuels.sources : sourcesDepart(),
+    // Le HDR ne mérite des points que si toute la chaîne l'affiche.
+    hdr4k: lu(c.ecranHdr) && lu(c.lecteurHdr),
     ecran: definitionRetenue(r),
     priorite: r.priorite,
     tailleIdeale: tailleConseillee(definitionRetenue(r), r.priorite),

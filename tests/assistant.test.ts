@@ -87,13 +87,13 @@ describe('autres installations', () => {
     expect(mots(proposer(r, deduire(r), DEFAUTS))).toEqual(expect.arrayContaining(['HDR', 'AV1', 'ISO', 'DTS', 'TrueHD']))
   })
   it('garde les mots actuels, sans doublon', () => {
-    const actuels = nettoyer({ ...DEFAUTS, bloques: ['CAM', 'R5'], preferes: ['VFF', 'x265'] })
+    const actuels = nettoyer({ ...DEFAUTS, bloques: ['CAM', 'R5'], preferes: ['VFF', 'PROPER'] })
     // Français de France choisi : VFF devient un mot de langue et quitte les bonus.
     const r = rep({ garder: true, langues: [{ id: 'fr-fr' }] as never })
     const prop = proposer(r, deduire(r), actuels)
     expect(mots(prop).filter((m) => m === 'CAM')).toHaveLength(1)
     expect(mots(prop)).toContain('R5')
-    expect(prop.preferes).toEqual(['x265'])
+    expect(prop.preferes).toEqual(['PROPER'])
   })
   it('ne touche ni aux sites, ni aux séparateurs, ni à l’effet', () => {
     const actuels = nettoyer({ ...DEFAUTS, sites: ['a.com'], separateurs: ['_'], effet: 'cacher', trier: false })
@@ -116,5 +116,50 @@ describe('noms du matériel (14/12/2026)', () => {
     const noms = [...MARQUES, ...LOGICIELS, ...APPAREILS].map((x) => x.nom).filter(Boolean)
     expect(noms.length).toBeGreaterThan(10)
     for (const n of noms) expect(n, n).not.toMatch(/\b(avec|sans|gén|génération|télé|appli)\b|é|è/i)
+  })
+})
+
+describe('codecs, sources et HDR proposés (14/12/2026)', () => {
+  const ids = (r: ReturnType<typeof proposer>) => r.codecs.map((c) => c.id)
+  it('lecteur qui lit le HEVC : H.265 en tête, puis H.264', () => {
+    const r = rep({ appareil: 'ccgtv-4k' })
+    expect(ids(proposer(r, deduire(r), DEFAUTS)).slice(0, 2)).toEqual(['h265', 'h264'])
+  })
+  it('HEVC non lu (corrigé par l’utilisateur) : H.264 en tête', () => {
+    const r = rep({ appareil: 'ccgtv-4k' })
+    expect(ids(proposer(r, { ...deduire(r), hevc: false }, DEFAUTS))[0]).toBe('h264')
+  })
+  it('HEVC « à vérifier » : par prudence, H.264 en tête', () => {
+    const r = rep({ appareil: 'autre' })
+    expect(ids(proposer(r, deduire(r), DEFAUTS))[0]).toBe('h264')
+  })
+  it('AV1 lu : ajouté en 3e ; non lu : absent des codecs et écarté', () => {
+    const lit = rep({ appareil: 'ccgtv-hd' })
+    expect(ids(proposer(lit, deduire(lit), DEFAUTS))).toEqual(['h265', 'h264', 'av1'])
+    const non = rep({ appareil: 'ccgtv-4k' })
+    const p = proposer(non, deduire(non), DEFAUTS)
+    expect(ids(p)).not.toContain('av1')
+    expect(mots(p)).toContain('AV1')
+  })
+  it('garder ses réglages : codecs ajoutés et mots modifiés conservés, ordre des sources gardé', () => {
+    const actuels = nettoyer({
+      ...DEFAUTS,
+      codecs: [{ id: 'h264', mots: ['x264', 'AVC1'] }, { id: 'autre-1', nom: 'VVC', mots: ['VVC'] }],
+      sources: [{ id: 'web' }, { id: 'bluray' }],
+    })
+    const r = rep({ appareil: 'ccgtv-4k', garder: true })
+    const p = proposer(r, deduire(r), actuels)
+    expect(p.codecs.find((c) => c.id === 'h264')?.mots).toEqual(['x264', 'AVC1'])
+    expect(p.codecs.at(-1)?.id).toBe('autre-1')
+    expect(p.sources.map((s) => s.id)).toEqual(['web', 'bluray'])
+    const neuf = proposer(rep({ appareil: 'ccgtv-4k', garder: false }), deduire(r), actuels)
+    expect(neuf.sources.map((s) => s.id)[0]).toBe('remux')
+    expect(neuf.codecs.some((c) => c.id === 'autre-1')).toBe(false)
+  })
+  it('HDR favorisé seulement si l’écran et le lecteur l’affichent', () => {
+    const r = rep({ marque: 'samsung', annee: 2020, definition: '2160', appareil: 'ccgtv-4k' })
+    const c = deduire(r)
+    expect(proposer(r, { ...c, ecranHdr: true, lecteurHdr: true }, DEFAUTS).hdr4k).toBe(true)
+    expect(proposer(r, { ...c, ecranHdr: false, lecteurHdr: true }, DEFAUTS).hdr4k).toBe(false)
   })
 })

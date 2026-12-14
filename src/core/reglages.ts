@@ -1,5 +1,8 @@
+import { elementsPropres, motsDe, type ElementClasse } from './classement'
+import { CODECS, codecsDepart, SOURCES, sourcesDepart } from './formats'
 import { depuisAnciennes, languesPropres, motsDesLangues, type LangueChoisie } from './langues'
 import { tailleConseillee } from './note'
+import type { Frequence } from './version'
 import { normaliser } from './texte'
 
 export type Effet = 'marquer' | 'cacher'
@@ -22,6 +25,8 @@ export interface Reglages {
   trier: boolean
   /** Prévenir quand une nouvelle version est publiée (14/12/2026). */
   avisVersion: boolean
+  /** Rythme de la vérification auprès de GitHub (14/12/2026). */
+  frequenceVersion: Frequence
   /** Domaines où Tamis agit (sous-domaines compris), sans « www. ». */
   sites: string[]
   /** Mots qui écartent (ou cachent) une ligne, avec leurs exceptions. */
@@ -41,6 +46,12 @@ export interface Reglages {
   langues: LangueChoisie[]
   /** Mots repérés sur les pages que l'on ne veut plus voir proposés (14/12/2026). */
   ignores: string[]
+  /** Codecs vidéo classés, du préféré au moins voulu (14/12/2026). */
+  codecs: ElementClasse[]
+  /** Sources classées, de la meilleure image à la pire (14/12/2026). */
+  sources: ElementClasse[]
+  /** Favoriser le HDR avec un écran 4K (14/12/2026) : certains écrans le rendent mal. */
+  hdr4k: boolean
 }
 
 /**
@@ -62,6 +73,7 @@ export const DEFAUTS: Readonly<Reglages> = Object.freeze({
   effet: 'marquer',
   trier: true,
   avisVersion: true,
+  frequenceVersion: 'semaine',
   sites: [],
   bloques: ['CAM', 'HDCAM', 'TS', 'TELESYNC', 'TC'].map((mot) => ({ mot, sauf: [] })),
   preferes: [],
@@ -72,6 +84,9 @@ export const DEFAUTS: Readonly<Reglages> = Object.freeze({
   tailleMax: null,
   langues: [],
   ignores: [],
+  codecs: codecsDepart(),
+  sources: sourcesDepart(),
+  hdr4k: true,
 })
 
 export const CLES = Object.keys(DEFAUTS) as (keyof Reglages)[]
@@ -229,7 +244,10 @@ export function nettoyer(brut: unknown): Reglages {
   const priorite: Priorite = b.priorite === 'taille' || b.priorite === 'qualite' ? b.priorite : 'equilibre'
   // Réglages d'avant le 14/12/2026 (préférée et secondaire parmi trois langues) : repris tels quels.
   const langues = Array.isArray(b.langues) ? languesPropres(b.langues) : depuisAnciennes(b.languePreferee, b.langueSecondaire)
-  const motsLangue = new Set(motsDesLangues(langues).map(normaliser))
+  // Réglages d'avant le 14/12/2026 : l'ordre que Tamis suivait alors (x265 favorisé).
+  const codecs = Array.isArray(b.codecs) ? elementsPropres(b.codecs, CODECS) : codecsDepart()
+  const sources = Array.isArray(b.sources) ? elementsPropres(b.sources, SOURCES) : sourcesDepart()
+  const motsLangue = new Set([...motsDesLangues(langues), ...motsDe(codecs), ...motsDe(sources)].map(normaliser))
   const interdits = new Set(bloques.map((r) => normaliser(r.mot)))
   return {
     pause: b.pause === true,
@@ -237,10 +255,11 @@ export function nettoyer(brut: unknown): Reglages {
     effet: b.effet === 'cacher' ? 'cacher' : 'marquer',
     trier: b.trier !== false,
     avisVersion: b.avisVersion !== false,
+    frequenceVersion: b.frequenceVersion === 'jour' || b.frequenceVersion === 'mois' ? b.frequenceVersion : 'semaine',
     sites: listeSites(b.sites),
     bloques,
     // Un mot n'est que dans une liste (14/12/2026) : en cas de doute, l'interdit gagne.
-    // Un mot de langue n'est pas aussi un mot bonus : il compterait deux fois.
+    // Un mot de langue, de codec ou de source n'est pas aussi un mot bonus : il compterait deux fois.
     preferes: listeMots(b.preferes, DEFAUTS.preferes).filter((m) => !interdits.has(normaliser(m)) && !motsLangue.has(normaliser(m))),
     separateurs: listeSeparateurs(b.separateurs),
     ecran,
@@ -250,5 +269,8 @@ export function nettoyer(brut: unknown): Reglages {
     tailleMax: tailleOuNull(b.tailleMax),
     langues,
     ignores: listeMots(b.ignores, DEFAUTS.ignores),
+    codecs,
+    sources,
+    hdr4k: b.hdr4k !== false,
   }
 }

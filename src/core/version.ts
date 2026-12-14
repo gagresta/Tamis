@@ -10,6 +10,10 @@ const PREFIXE_PAGE = 'https://github.com/gagresta/Tamis/releases/tag/'
 /** Une vérification par jour au plus : la fenêtre peut s'ouvrir cent fois par jour. */
 export const INTERVALLE_MS = 24 * 60 * 60 * 1000
 
+export type Frequence = 'jour' | 'semaine' | 'mois'
+/** Au choix de chacun (14/12/2026) : chaque jour, chaque semaine (départ) ou chaque mois. */
+export const INTERVALLES: Readonly<Record<Frequence, number>> = { jour: INTERVALLE_MS, semaine: 7 * INTERVALLE_MS, mois: 30 * INTERVALLE_MS }
+
 export interface Disponible {
   version: string
   zip: string
@@ -52,10 +56,10 @@ export function lireReponse(json: unknown): Disponible | null {
 }
 
 /** Faut-il redemander à GitHub ? Une date future (horloge reculée) compte comme ancienne. */
-export function doitVerifier(derniere: number | null, maintenant: number): boolean {
+export function doitVerifier(derniere: number | null, maintenant: number, frequence: Frequence = 'jour'): boolean {
   if (derniere === null || !Number.isFinite(derniere)) return true
   const ecart = maintenant - derniere
-  return ecart < 0 || ecart >= INTERVALLE_MS
+  return ecart < 0 || ecart >= INTERVALLES[frequence]
 }
 
 /** La version publiée, si elle est plus récente que celle installée ; sinon null. */

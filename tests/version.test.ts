@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { comparer, doitVerifier, INTERVALLE_MS, lireReponse, plusRecente } from '../src/core/version'
+import { comparer, doitVerifier, INTERVALLE_MS, INTERVALLES, lireReponse, plusRecente } from '../src/core/version'
 
 const reponse = (tag: string, zip?: string, extra: Record<string, unknown> = {}): unknown => ({
   tag_name: tag,
@@ -59,6 +59,13 @@ describe('doitVerifier', () => {
     expect(doitVerifier(t0, t0 + 1000)).toBe(false)
     expect(doitVerifier(t0, t0 + INTERVALLE_MS - 1)).toBe(false)
     expect(doitVerifier(t0, t0 + INTERVALLE_MS)).toBe(true)
+  })
+  it('suit la fréquence choisie : semaine et mois', () => {
+    expect(doitVerifier(t0, t0 + 6 * INTERVALLE_MS, 'semaine')).toBe(false)
+    expect(doitVerifier(t0, t0 + INTERVALLES.semaine, 'semaine')).toBe(true)
+    expect(doitVerifier(t0, t0 + 29 * INTERVALLE_MS, 'mois')).toBe(false)
+    expect(doitVerifier(t0, t0 + INTERVALLES.mois, 'mois')).toBe(true)
+    expect(doitVerifier(null, t0, 'mois')).toBe(true)
   })
   it('une date future ou invalide ne bloque pas la vérification', () => {
     expect(doitVerifier(t0 + 5 * INTERVALLE_MS, t0)).toBe(true)

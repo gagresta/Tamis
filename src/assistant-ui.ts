@@ -1,5 +1,5 @@
-import { langueDuCatalogue, type LangueChoisie } from './core/langues'
-import { editeurLangues, nomLangue, type EditeurLangues } from './langues-ui'
+import { LANGUES, langueDuCatalogue, POINTS_RANG, type LangueChoisie } from './core/langues'
+import { editeurClasse, nomElement, type EditeurClasse } from './classement-ui'
 import {
   CAPACITES_ECRAN, CAPACITES_LECTEUR, CAPACITES_SON, deduire, definitionRetenue, logicielDe, lu, proposer,
   REPONSES_DEPART, reponsesPropres, type Capacite, type Capacites, type Reponses,
@@ -175,7 +175,7 @@ function parExceptions(r: Reglages): Node {
   return zone
 }
 
-let editeur: EditeurLangues | null = null
+let editeur: EditeurClasse | null = null
 
 /**
  * Langues de départ quand rien n'est encore choisi (14/12/2026) : celle du navigateur,
@@ -192,7 +192,11 @@ function afficherResume(lien: Lien): void {
   const dl = $('a-resume')
   dl.replaceChildren()
   ajouterLigne(dl, t('motsBloques'), parExceptions(prop))
-  ajouterLigne(dl, t('langues'), document.createTextNode(prop.langues.length ? prop.langues.map((l, i) => `${i + 1}. ${nomLangue(l)}`).join(' · ') : t('languesVide')))
+  ajouterLigne(dl, t('langues'), document.createTextNode(prop.langues.length ? prop.langues.map((l, i) => `${i + 1}. ${nomElement('langues', l)}`).join(' · ') : t('languesVide')))
+  // Codecs et sources dits en clair : le détail se règle ensuite dans les réglages.
+  ajouterLigne(dl, t('codecs'), document.createTextNode(prop.codecs.map((c, i) => `${i + 1}. ${nomElement('codecs', c)}`).join(' · ') || t('codecsVide')))
+  ajouterLigne(dl, t('sources'), document.createTextNode(reponses.garder ? t('sourcesGardees') : t('sourcesDepart')))
+  if (definitionRetenue(reponses) === '2160') ajouterLigne(dl, t('hdr4kResume'), document.createTextNode(prop.hdr4k ? t('oui') : t('non')))
   if (prop.preferes.length) ajouterLigne(dl, t('motsBonus'), puces(prop.preferes))
   ajouterLigne(dl, t('ecran'), document.createTextNode(t(`ecran_${definitionRetenue(reponses)}`)))
   ajouterLigne(dl, t('priorite'), document.createTextNode(t(`priorite_${reponses.priorite}`)))
@@ -249,7 +253,11 @@ export async function brancherAssistant(lien: Lien): Promise<void> {
   remplirChoix()
   cocherRadio('a-definition', reponses.definition)
   cocherRadio('a-son', reponses.son)
-  editeur = editeurLangues($('a-langues-editeur'), 'a', (langues) => changer('langue', { langues }))
+  editeur = editeurClasse(
+    $('a-langues-editeur'),
+    { genre: 'langues', famille: LANGUES, prefixe: 'a-langues', points: (i) => POINTS_RANG[i] ?? 0 },
+    (langues) => changer('langue', { langues }),
+  )
   editeur.afficher(reponses.langues)
   cocherRadio('a-priorite', reponses.priorite)
   $<HTMLInputElement>('a-garder').checked = reponses.garder

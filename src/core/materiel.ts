@@ -132,6 +132,8 @@ export interface Appareil {
   definitionMax: '2160' | '1080' | null
   hdr10: Etat
   dolbyVision: Etat
+  /** H.265 / HEVC (14/12/2026) : décide du codec mis en tête par l'assistant. */
+  hevc: Etat
   av1: Etat
   /** Images de disque (ISO, BDMV) : seuls quelques lecteurs locaux les ouvrent. */
   iso: Etat
@@ -145,65 +147,65 @@ export interface Appareil {
 export const APPAREILS: readonly Appareil[] = [
   {
     id: 'ccgtv-hd', nom: '', definitionMax: '1080',
-    hdr10: true, dolbyVision: false, av1: true, iso: false,
+    hdr10: true, dolbyVision: false, hevc: true, av1: true, iso: false,
     ac3: 'passthrough', eac3: 'passthrough', dts: 'a_verifier', truehd: 'a_verifier',
     sources: ['https://support.google.com/chromecast/answer/3046409?hl=en', 'https://www.cnx-software.com/2022/09/23/chromecast-with-google-tv-hd-amlogic-s805x2-cpu-av1-video/'],
   },
   {
     id: 'ccgtv-4k', nom: '', definitionMax: '2160',
-    hdr10: true, dolbyVision: true, av1: false, iso: false,
+    hdr10: true, dolbyVision: true, hevc: true, av1: false, iso: false,
     ac3: 'passthrough', eac3: 'passthrough', dts: 'a_verifier', truehd: 'non',
     sources: ['https://support.google.com/chromecast/answer/3046409?hl=en', 'https://developers.google.com/cast/docs/media'],
   },
   {
     id: 'gtv-streamer', nom: 'Google TV Streamer (2024)', definitionMax: '2160',
-    hdr10: true, dolbyVision: true, av1: true, iso: false,
+    hdr10: true, dolbyVision: true, hevc: true, av1: true, iso: false,
     ac3: 'decode+passthrough', eac3: 'decode+passthrough', dts: 'a_verifier', truehd: 'non',
     sources: ['https://developers.google.com/cast/docs/media', 'https://www.aftvnews.com/google-tv-streamer-does-not-support-dolby-truehd-dts-hd-or-dtsx-audio-passthrough/'],
   },
   {
     id: 'shield-2019', nom: 'Nvidia Shield TV (2019)', definitionMax: '2160',
-    hdr10: true, dolbyVision: true, av1: false, iso: 'a_verifier',
+    hdr10: true, dolbyVision: true, hevc: true, av1: false, iso: 'a_verifier',
     ac3: 'decode+passthrough', eac3: 'decode+passthrough', dts: 'passthrough', truehd: 'passthrough',
     sources: ['https://www.nvidia.com/en-gb/shield/shield-tv-pro', 'https://www.anandtech.com/show/15040'],
   },
   {
     id: 'ftv-4kmax-2', nom: 'Fire TV Stick 4K Max (2023)', definitionMax: '2160',
-    hdr10: true, dolbyVision: true, av1: true, iso: false,
+    hdr10: true, dolbyVision: true, hevc: true, av1: true, iso: false,
     ac3: 'decode+passthrough', eac3: 'decode+passthrough', dts: 'passthrough', truehd: 'passthrough',
     sources: ['https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html'],
   },
   {
     // AV1 selon la génération : oui sur celle de 2026 (Vega OS), non sur celle de 2024.
     id: 'ftv-hd', nom: 'Fire TV Stick HD', definitionMax: '1080',
-    hdr10: true, dolbyVision: false, av1: 'a_verifier', iso: false,
+    hdr10: true, dolbyVision: false, hevc: true, av1: 'a_verifier', iso: false,
     ac3: 'passthrough', eac3: 'passthrough', dts: 'passthrough', truehd: 'non',
     sources: ['https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html'],
   },
   {
     // Les applis décodent DTS et TrueHD en PCM : lus, sans l'Atmos ni le DTS:X.
     id: 'appletv-4k-3', nom: 'Apple TV 4K (2022)', definitionMax: '2160',
-    hdr10: true, dolbyVision: true, av1: false, iso: false,
+    hdr10: true, dolbyVision: true, hevc: true, av1: false, iso: false,
     ac3: 'decode+passthrough', eac3: 'decode+passthrough', dts: 'decode', truehd: 'decode',
     sources: ['https://support.apple.com/en-us/111839', 'https://community.firecore.com/t/infuse-app-still-not-handling-atmos-format-well-on-apple-tv/53949.md'],
   },
   {
     id: 'xiaomi-box-s-2', nom: '', definitionMax: '2160',
     // La fiche cite « Dolby Audio » et « DTS-HD » sans dire décodé ou relayé.
-    hdr10: 'a_verifier', dolbyVision: true, av1: 'a_verifier', iso: false,
+    hdr10: 'a_verifier', dolbyVision: true, hevc: true, av1: 'a_verifier', iso: false,
     ac3: 'a_verifier', eac3: 'a_verifier', dts: 'a_verifier', truehd: 'a_verifier',
     sources: ['https://www.mi.com/global/product/xiaomi-tv-box-s-2nd-gen/specs'],
   },
   {
     // L'appli de la télé : ses capacités sont celles de la télé, à vérifier sur sa fiche.
     id: 'tv', nom: '', definitionMax: null,
-    hdr10: 'a_verifier', dolbyVision: 'a_verifier', av1: 'a_verifier', iso: false,
+    hdr10: 'a_verifier', dolbyVision: 'a_verifier', hevc: 'a_verifier', av1: 'a_verifier', iso: false,
     ac3: 'decode', eac3: 'a_verifier', dts: 'a_verifier', truehd: 'non',
     sources: [],
   },
   {
     id: 'autre', nom: '', definitionMax: null,
-    hdr10: 'a_verifier', dolbyVision: 'a_verifier', av1: 'a_verifier', iso: 'a_verifier',
+    hdr10: 'a_verifier', dolbyVision: 'a_verifier', hevc: 'a_verifier', av1: 'a_verifier', iso: 'a_verifier',
     ac3: 'a_verifier', eac3: 'a_verifier', dts: 'a_verifier', truehd: 'a_verifier',
     sources: [],
   },

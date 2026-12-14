@@ -65,11 +65,8 @@
   "barreMots": {
     "message": "Set aside: $1"
   },
-  "source_disque": {
-    "message": "Full disc"
-  },
   "source_remux": {
-    "message": "Remux"
+    "message": "Remux or full disc"
   },
   "source_light": {
     "message": "Light"
@@ -228,7 +225,7 @@
     "message": "Each bonus word present adds points without forcing the pick. A word lives in one list only: adding it here removes it from the set-aside words."
   },
   "exempleBonus": {
-    "message": "x265"
+    "message": "PROPER"
   },
   "separateurs": {
     "message": "Separators"
@@ -459,13 +456,16 @@
     "message": "Resolution: most points when it matches your screen; a bit fewer above (wasted space), far fewer below."
   },
   "manuel_meilleur_2": {
-    "message": "Source: disc or Remux, then Blu-ray, WEB, BDRip, HDLight, WEBRip, HDTV, DVD. Bonus for x265 (better picture at equal size), for HDR with a 4K screen, for your languages by rank (18, 8 then 4 points) and for each bonus word (three at most)."
+    "message": "Source, codec and languages count by the rank you give them in the settings: the 1st source 25 points then 3 fewer at each rank, codecs 6, 4 then 2 points, languages 18, 8 then 4. On top come HDR with a 4K screen (if “Favour HDR” is ticked) and each bonus word (three at most)."
   },
   "manuel_meilleur_3": {
     "message": "Then points are taken off for the distance from the target size, in proportion: 100 MB more costs almost nothing, double or half costs a lot."
   },
   "manuel_meilleur_4": {
     "message": "The target size depends on the screen and on “What matters most” (little space, balance, quality); you can change it, and it goes back to the recommendation when screen or priority changes. On a tie, the smaller file wins."
+  },
+  "manuel_meilleur_5": {
+    "message": "Codecs and sources are ranked with the ↑ ↓ arrows, like languages. Clicking one shows its words, which you can edit; “Add…” offers the catalogue, and “Other” a name and words of your choice, for whatever comes out tomorrow. “Back to starting order” restores the original list."
   },
   "manuel_assistant": {
     "message": "6. The setup wizard"
@@ -474,7 +474,7 @@
     "message": "It asks a few questions about your screen, your player, your sound, your languages (up to three, ranked) and file size, then shows the proposed settings before applying them."
   },
   "manuel_assistant_2": {
-    "message": "What it works out stays editable: no equipment list is complete. Each box is explained in one sentence, and an unchecked value is marked “to check”."
+    "message": "What it deduces stays editable: no hardware list is complete. Each box is explained in one sentence, and an unverified value is marked “to check”. It also ranks codecs from your player (H.265 first if it plays it, otherwise H.264) and decides whether HDR earns points: nothing technical to know."
   },
   "manuel_sauvegarde": {
     "message": "7. Back up your settings"
@@ -851,13 +851,13 @@
   "languesAjouter": {
     "message": "Add a language…"
   },
-  "langueAutre": {
+  "languesAutre": {
     "message": "Other (I choose the words)"
   },
-  "langueAutreNom": {
+  "languesAutreNom": {
     "message": "Language name"
   },
-  "langueAutreNomVide": {
+  "languesAutreNomVide": {
     "message": "Enter the language name."
   },
   "languesChoisir": {
@@ -869,31 +869,31 @@
   "languesVide": {
     "message": "No language: language does not count in the choice."
   },
-  "langueMotsTitre": {
+  "listeMotsTitre": {
     "message": "Words that mark “$1”"
   },
-  "langueMotsAide": {
+  "languesMotsAide": {
     "message": "One of these words in the file name is enough. Common starting words, to adapt to your sites."
   },
-  "langueAucunMot": {
+  "listeAucunMot": {
     "message": "No word: add one."
   },
-  "langueMotExemple": {
+  "languesMotExemple": {
     "message": "E.g. VFF, GERMAN, LATINO"
   },
-  "langueMotsDepart": {
+  "listeMotsDepart": {
     "message": "Back to starting words"
   },
-  "langueRangNom": {
+  "listeRangNom": {
     "message": "$1. $2: show its words"
   },
-  "languePoints": {
-    "message": "$1 points when the row is in this language"
+  "listePoints": {
+    "message": "$1 points when the row contains one of its words"
   },
-  "langueMonter": {
+  "listeMonter": {
     "message": "Move “$1” up"
   },
-  "langueDescendre": {
+  "listeDescendre": {
     "message": "Move “$1” down"
   },
   "interrupteurSite": {
@@ -945,9 +945,141 @@
     "message": "Tell me about new versions"
   },
   "avisVersionAide": {
-    "message": "Installed version: $1. At most once a day, Tamis asks GitHub for the latest published version number; nothing else is sent."
+    "message": "Installed version: $1. At the chosen pace, Tamis asks GitHub for the latest published version number; nothing else is sent."
   },
   "manuel_sauvegarde_3": {
-    "message": "New version: an ↑ badge appears on the icon. In the Tamis popup, click “Update”, unzip the file into the Tamis folder replacing the files, then click “Reload Tamis”. Settings are kept. The notice can be turned off in Settings → Updates."
+    "message": "New version: a ↑ badge appears on the icon. In the Tamis popup, click “Update”, unzip the file into the Tamis folder replacing the files, then click “Reload Tamis”. Settings are kept. Settings → Updates: turn the notice off, and choose whether Tamis checks every day, week or month."
+  },
+  "listeOrdreDepart": {
+    "message": "Back to starting order"
+  },
+  "codecs": {
+    "message": "Video codecs"
+  },
+  "codecsAide": {
+    "message": "From favourite to least wanted: the 1st gives 6 points, the 2nd 4, the 3rd 2. H.265 (x265) gives the same picture in a smaller file; H.264 (x264) plays on almost every device. Put first the one your player handles best."
+  },
+  "codecsAjouter": {
+    "message": "Add a codec…"
+  },
+  "codecsAutre": {
+    "message": "Other (I choose the words)"
+  },
+  "codecsAutreNom": {
+    "message": "Codec name"
+  },
+  "codecsAutreNomVide": {
+    "message": "Enter the codec name."
+  },
+  "codecsChoisir": {
+    "message": "Choose a codec from the list."
+  },
+  "codecsMax": {
+    "message": "$1 codecs at most: remove one to add another."
+  },
+  "codecsVide": {
+    "message": "No codec: the codec does not count in the choice."
+  },
+  "codecsMotsAide": {
+    "message": "One of these words in the file name is enough. Add another spelling if your sites use one."
+  },
+  "codecsMotExemple": {
+    "message": "E.g. x265, HEVC"
+  },
+  "codec_h265": {
+    "message": "H.265 (HEVC)"
+  },
+  "codec_h264": {
+    "message": "H.264 (AVC)"
+  },
+  "codec_av1": {
+    "message": "AV1"
+  },
+  "codec_vc1": {
+    "message": "VC-1"
+  },
+  "codec_mpeg2": {
+    "message": "MPEG-2"
+  },
+  "codec_xvid": {
+    "message": "XviD / DivX"
+  },
+  "codec_vp9": {
+    "message": "VP9"
+  },
+  "codec_h266": {
+    "message": "H.266 (VVC)"
+  },
+  "sources": {
+    "message": "Sources"
+  },
+  "sourcesAide": {
+    "message": "From best picture to worst: the 1st gives 25 points, then 3 fewer at each rank. A row with no recognised source counts 10 points. Add a source Tamis doesn’t know yet with “Other”."
+  },
+  "sourcesAjouter": {
+    "message": "Add a source…"
+  },
+  "sourcesAutre": {
+    "message": "Other (I choose the words)"
+  },
+  "sourcesAutreNom": {
+    "message": "Source name"
+  },
+  "sourcesAutreNomVide": {
+    "message": "Enter the source name."
+  },
+  "sourcesChoisir": {
+    "message": "Choose a source from the list."
+  },
+  "sourcesMax": {
+    "message": "$1 sources at most: remove one to add another."
+  },
+  "sourcesVide": {
+    "message": "No source: the source does not count in the choice."
+  },
+  "sourcesMotsAide": {
+    "message": "One of these words in the file name is enough. Common starting words, to adapt to your sites."
+  },
+  "sourcesMotExemple": {
+    "message": "E.g. BluRay, BDRip"
+  },
+  "sourcesGardees": {
+    "message": "your current order"
+  },
+  "sourcesDepart": {
+    "message": "starting order (from best picture to worst)"
+  },
+  "hdr4k": {
+    "message": "Favour HDR with a 4K screen"
+  },
+  "hdr4kAide": {
+    "message": "With the “4K” screen only: an HDR row gains 4 points. Untick if your screen shows HDR poorly. Without 4K, HDR is handled by set-aside words."
+  },
+  "hdr4kResume": {
+    "message": "HDR favoured"
+  },
+  "oui": {
+    "message": "Yes"
+  },
+  "non": {
+    "message": "No"
+  },
+  "frequenceVersion": {
+    "message": "Check"
+  },
+  "frequence_jour": {
+    "message": "Every day"
+  },
+  "frequence_semaine": {
+    "message": "Every week"
+  },
+  "frequence_mois": {
+    "message": "Every month"
+  },
+  "cap_hevc": {
+    "message": "The player plays H.265 (HEVC)"
+  },
+  "capAide_hevc": {
+    "message": "H.265, also written x265 or HEVC: the same picture in a smaller file. If it plays, Tamis puts it first among codecs; otherwise H.264 (x264), which plays everywhere."
   }
 }

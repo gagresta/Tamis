@@ -9,7 +9,9 @@ import { exporter, lireImport, nomFichier } from './core/sauvegarde'
 import { brancherAssistant } from './assistant-ui'
 import { icone } from './icones'
 import { brancherOnglets } from './onglets'
-import { editeurLangues, type EditeurLangues } from './langues-ui'
+import { editeurClasse, type ConfigEditeur, type EditeurClasse } from './classement-ui'
+import { CODECS, codecsDepart, pointsCodec, pointsSource, SOURCES, sourcesDepart } from './core/formats'
+import { LANGUES, POINTS_RANG } from './core/langues'
 import { normaliser } from './core/texte'
 import { ecrireReglages, lireReglages, surChangement } from './stockage'
 
@@ -20,7 +22,8 @@ let reglages: Reglages
 let minuterieStatut: ReturnType<typeof setTimeout> | undefined
 /** Mot qui écarte dont le panneau des exceptions est ouvert. */
 let motOuvert: string | null = null
-let editeur: EditeurLangues | null = null
+/** Éditeurs des listes classées, par clé de réglage. */
+const editeurs: Partial<Record<'langues' | 'codecs' | 'sources', EditeurClasse>> = {}
 
 function annoncer(texte: string): void {
   const s = $('statut')
@@ -279,12 +282,12 @@ function brancherTaille(id: 'taille-ideale' | 'taille-max', cle: 'tailleIdeale' 
   })
 }
 
-function brancherChoix<K extends 'effet' | 'ecran' | 'priorite'>(nom: K): void {
+function brancherChoix<K extends 'effet' | 'ecran' | 'priorite' | 'frequenceVersion'>(nom: K): void {
   for (const r of document.querySelectorAll<HTMLInputElement>(`input[name="${nom}"]`)) {
     r.addEventListener('change', () => {
       const suivant = { ...reglages, [nom]: r.value as Reglages[K] }
       // 14/12/2026 : changer d'écran ou de priorité reprend la taille conseillée correspondante.
-      if (nom !== 'effet') suivant.tailleIdeale = tailleConseillee(suivant.ecran, suivant.priorite)
+      if (nom === 'ecran' || nom === 'priorite') suivant.tailleIdeale = tailleConseillee(suivant.ecran, suivant.priorite)
       void enregistrer(suivant)
     })
   }
@@ -298,13 +301,16 @@ function afficher(): void {
   $('pause').setAttribute('aria-checked', String(reglages.pause))
   $<HTMLInputElement>('trier').checked = reglages.trier
   $<HTMLInputElement>('avis-version').checked = reglages.avisVersion
+  $<HTMLInputElement>('hdr4k').checked = reglages.hdr4k
+  cocher('frequenceVersion', reglages.frequenceVersion)
+  $('frequence').toggleAttribute('disabled', !reglages.avisVersion)
   $('aide-version').textContent = t('avisVersionAide', chrome.runtime.getManifest().version)
   for (const l of ['sites', 'bloques', 'preferes', 'separateurs', 'ignores'] as const) afficherPuces(l)
   afficherExceptions()
   cocher('effet', reglages.effet satisfies Effet)
   cocher('ecran', reglages.ecran satisfies Ecran)
   cocher('priorite', reglages.priorite satisfies Priorite)
-  editeur?.afficher(reglages.langues)
+  for (const cle of ['langues', 'codecs', 'sources'] as const) editeurs[cle]?.afficher(reglages[cle])
   const conseil = tailleConseillee(reglages.ecran, reglages.priorite)
   const ideale = $<HTMLInputElement>('taille-ideale')
   const max = $<HTMLInputElement>('taille-max')
@@ -420,17 +426,27 @@ async function init(): Promise<void> {
       surligner(a.hash.slice(1))
     })
   }
-  editeur = editeurLangues($('langues-editeur'), 'r', (langues) => enregistrer(nettoyer({ ...reglages, langues })))
+  const configs: Record<'langues' | 'codecs' | 'sources', ConfigEditeur> = {
+    langues: { genre: 'langues', famille: LANGUES, prefixe: 'r-langues', points: (i) => POINTS_RANG[i] ?? 0 },
+    codecs: { genre: 'codecs', famille: CODECS, prefixe: 'r-codecs', points: pointsCodec, depart: codecsDepart },
+    sources: { genre: 'sources', famille: SOURCES, prefixe: 'r-sources', points: pointsSource, depart: sourcesDepart },
+  }
+  for (const cle of ['langues', 'codecs', 'sources'] as const) {
+    editeurs[cle] = editeurClasse($(`${cle}-editeur`), configs[cle], (liste) => enregistrer(nettoyer({ ...reglages, [cle]: liste })))
+  }
   brancherTaille('taille-ideale', 'tailleIdeale')
   brancherTaille('taille-max', 'tailleMax')
   brancherChoix('effet')
   brancherChoix('ecran')
   brancherChoix('priorite')
+  brancherChoix('frequenceVersion')
   $('exporter').addEventListener('click', exporterReglages)
   const trier = $<HTMLInputElement>('trier')
   trier.addEventListener('change', () => void enregistrer({ ...reglages, trier: trier.checked }))
   const avis = $<HTMLInputElement>('avis-version')
   avis.addEventListener('change', () => void enregistrer({ ...reglages, avisVersion: avis.checked }))
+  const hdr4k = $<HTMLInputElement>('hdr4k')
+  hdr4k.addEventListener('change', () => void enregistrer({ ...reglages, hdr4k: hdr4k.checked }))
   brancherImport()
   $('pause').addEventListener('click', () => void enregistrer({ ...reglages, pause: !reglages.pause }))
   reglages = await lireReglages()

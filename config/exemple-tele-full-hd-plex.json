@@ -7,6 +7,7 @@
     "effet": "marquer",
     "trier": true,
     "avisVersion": true,
+    "frequenceVersion": "semaine",
     "sites": [],
     "bloques": [
       {
@@ -150,6 +151,108 @@
           "MULTi"
         ]
       }
-    ]
+    ],
+    "codecs": [
+      {
+        "id": "h265",
+        "mots": [
+          "x265",
+          "H265",
+          "H.265",
+          "HEVC"
+        ]
+      },
+      {
+        "id": "h264",
+        "mots": [
+          "x264",
+          "H264",
+          "H.264",
+          "AVC"
+        ]
+      },
+      {
+        "id": "av1",
+        "mots": [
+          "AV1"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "remux",
+        "mots": [
+          "REMUX",
+          "COMPLETE BLURAY",
+          "FULL BLURAY",
+          "FULL ISO",
+          "ISO",
+          "BDMV"
+        ]
+      },
+      {
+        "id": "bluray",
+        "mots": [
+          "BluRay",
+          "Blu-Ray"
+        ]
+      },
+      {
+        "id": "web",
+        "mots": [
+          "WEB-DL",
+          "WEBDL",
+          "WEB"
+        ]
+      },
+      {
+        "id": "bdrip",
+        "mots": [
+          "BDRip",
+          "BRRip"
+        ]
+      },
+      {
+        "id": "light",
+        "mots": [
+          "HDLight",
+          "UHDLight",
+          "4KLight",
+          "Light",
+          "mHD"
+        ]
+      },
+      {
+        "id": "webrip",
+        "mots": [
+          "WEBRip"
+        ]
+      },
+      {
+        "id": "hdtv",
+        "mots": [
+          "HDTV"
+        ]
+      },
+      {
+        "id": "dvd",
+        "mots": [
+          "DVDRip",
+          "DVD",
+          "DVDR"
+        ]
+      },
+      {
+        "id": "cam",
+        "mots": [
+          "CAM",
+          "HDCAM",
+          "TS",
+          "TELESYNC",
+          "TC"
+        ]
+      }
+    ],
+    "hdr4k": true
   }
 }
