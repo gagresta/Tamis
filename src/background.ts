@@ -2,6 +2,7 @@ import { motifsSites } from './core/reglages'
 import type { Liste } from './core/mots'
 import type { MessagePage } from './content'
 import { t } from './i18n'
+import { afficherPastille, verifierVersion } from './maj'
 import { lireReglages, surChangement } from './stockage'
 
 const ID_SCRIPT = 'tamis'
@@ -37,14 +38,19 @@ function planifier(): void {
 
 chrome.runtime.onInstalled.addListener((details) => {
   planifier()
+  void verifierVersion()
   // Première installation : l'assistant s'ouvre pour régler Tamis selon l'équipement.
   if (details.reason === 'install') void chrome.tabs.create({ url: chrome.runtime.getURL('options.html#assistant') })
 })
-chrome.runtime.onStartup.addListener(planifier)
+chrome.runtime.onStartup.addListener(() => {
+  planifier()
+  void verifierVersion()
+})
 chrome.permissions.onAdded.addListener(planifier)
 chrome.permissions.onRemoved.addListener(planifier)
 surChangement((cles) => {
   if (cles.includes('sites')) planifier()
+  if (cles.includes('avisVersion')) void verifierVersion(true).catch(() => afficherPastille())
 })
 
 chrome.contextMenus.onClicked.addListener((info, onglet) => {

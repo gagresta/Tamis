@@ -910,5 +910,44 @@
   },
   "appareil_xiaomi_box_s_2": {
     "message": "Xiaomi TV Box S (2nd generation)"
+  },
+  "versionDisponible": {
+    "message": "Version $1 available"
+  },
+  "majAide": {
+    "message": "Your settings are kept."
+  },
+  "majTelecharger": {
+    "message": "Update"
+  },
+  "majNouveautes": {
+    "message": "What’s new"
+  },
+  "majEtape1": {
+    "message": "The file $1 lands in your downloads."
+  },
+  "majEtape2": {
+    "message": "Unzip it into the Tamis folder, replacing the files. The folder is shown on the Tamis card of the extensions page (“Loaded from”)."
+  },
+  "majEtape3": {
+    "message": "Click “Reload Tamis”."
+  },
+  "majRecharger": {
+    "message": "Reload Tamis"
+  },
+  "majErreur": {
+    "message": "The download could not start. Use the “What’s new” link to download the file."
+  },
+  "majReglage": {
+    "message": "Updates"
+  },
+  "avisVersion": {
+    "message": "Tell me about new versions"
+  },
+  "avisVersionAide": {
+    "message": "Installed version: $1. At most once a day, Tamis asks GitHub for the latest published version number; nothing else is sent."
+  },
+  "manuel_sauvegarde_3": {
+    "message": "New version: an ↑ badge appears on the icon. In the Tamis popup, click “Update”, unzip the file into the Tamis folder replacing the files, then click “Reload Tamis”. Settings are kept. The notice can be turned off in Settings → Updates."
   }
 }

@@ -12,7 +12,7 @@ a series from a list. On the sites you choose, it **sets aside** the rows that d
   <img src="docs/captures/en/page-clair.webp" alt="A release list: best pick framed in green, an alternative in orange, set-aside rows faded with their reason" width="804">
 </picture>
 
-- Free, no account, no ads; **no data leaves your browser**.
+- Free, no account, no ads; **no personal data leaves your browser**.
 - Acts only on the sites you enable; nothing runs elsewhere.
 - French and English, light and dark theme, keyboard friendly.
 
@@ -29,8 +29,14 @@ Tamis is not on the Chrome Web Store: it installs in a few clicks from GitHub.
 4. Click **Load unpacked** and choose the unzipped folder.
 5. Pin Tamis: puzzle icon in the toolbar, then the pin next to Tamis.
 
-**Update**: replace the folder's content with the new version, then click **Reload** on the Tamis
-card. Settings are kept.
+**Update**: when a version comes out, an ↑ badge appears on the Tamis icon.
+1. In the Tamis popup, click **Update**: the file downloads and its folder opens.
+2. Unzip it into the Tamis folder, replacing the files.
+3. Click **Reload Tamis**. Settings are kept, even if you change folders.
+
+> Coming from version 0.8 or earlier: export your settings before updating and import them
+> afterwards. Since 0.9, Tamis keeps the same ID whatever its folder, so this step is no longer
+> needed.
 
 ## Getting started
 
@@ -114,6 +120,8 @@ The full illustrated **user guide** is inside the extension: Tamis popup → **U
 
 - Tamis only reads the text of pages on the sites you enabled, only to mark them.
 - Nothing is sent anywhere: no server, no analytics, no ads.
+- One exception, which can be turned off (Settings → Updates): at most once a day, Tamis asks
+  GitHub for the latest published version number. No setting, site or visited page is sent.
 - Access to a site is returned when you disable it.
 
 ## Known limits

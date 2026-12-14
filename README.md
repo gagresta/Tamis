@@ -12,7 +12,7 @@ lecteur, vos langues et la place disponible, puis **classe** les lignes du meill
   <img src="docs/captures/fr/page-clair.webp" alt="Une liste de versions : le meilleur choix encadré en vert, une alternative en orange, les lignes écartées atténuées avec leur raison" width="804">
 </picture>
 
-- Gratuit, sans compte, sans publicité ; **aucune donnée ne quitte votre navigateur**.
+- Gratuit, sans compte, sans publicité ; **aucune donnée personnelle ne quitte votre navigateur**.
 - N'agit que sur les sites que vous activez, rien ne tourne ailleurs.
 - En français et en anglais, thème clair et sombre, utilisable au clavier.
 
@@ -28,8 +28,14 @@ Tamis n'est pas sur le Chrome Web Store : il s'installe en quelques clics depuis
 4. Cliquez sur **Charger l'extension non empaquetée** et choisissez le dossier décompressé.
 5. Épinglez Tamis : icône puzzle de la barre d'outils, puis l'épingle à côté de Tamis.
 
-**Mettre à jour** : remplacez le contenu du dossier par la nouvelle version, puis cliquez sur
-**Recharger** sur la carte Tamis. Les réglages sont conservés.
+**Mettre à jour** : quand une version sort, une pastille ↑ apparaît sur l'icône de Tamis.
+1. Dans la fenêtre de Tamis, cliquez sur **Mettre à jour** : le fichier se télécharge et son dossier s'ouvre.
+2. Décompressez-le dans le dossier de Tamis, en remplaçant les fichiers.
+3. Cliquez sur **Recharger Tamis**. Les réglages sont conservés, même si vous changez de dossier.
+
+> Venant d'une version 0.8 ou antérieure : exportez vos réglages avant la mise à jour et
+> réimportez-les après. Depuis la 0.9, Tamis garde le même identifiant quel que soit son dossier,
+> et ce passage n'est plus nécessaire.
 
 ## Premiers pas
 
@@ -120,6 +126,9 @@ Le **mode d'emploi** complet, illustré, est dans l'extension : fenêtre de Tami
 
 - Tamis ne lit que le texte des pages des sites que vous avez activés, et seulement pour les marquer.
 - Rien n'est envoyé nulle part : pas de serveur, pas de statistiques, pas de publicité.
+- Seule exception, désactivable (Réglages → Mises à jour) : une fois par jour au plus, Tamis demande
+  à GitHub le numéro de la dernière version publiée. Aucun réglage, site ni page visitée n'est
+  envoyé.
 - L'accès à un site se rend quand vous le désactivez.
 
 ## Limites connues

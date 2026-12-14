@@ -6,6 +6,7 @@
     "pause": false,
     "effet": "marquer",
     "trier": true,
+    "avisVersion": true,
     "sites": [],
     "bloques": [
       {

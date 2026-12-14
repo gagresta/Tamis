@@ -910,5 +910,44 @@
   },
   "appareil_xiaomi_box_s_2": {
     "message": "Xiaomi TV Box S (2e génération)"
+  },
+  "versionDisponible": {
+    "message": "Version $1 disponible"
+  },
+  "majAide": {
+    "message": "Vos réglages sont conservés."
+  },
+  "majTelecharger": {
+    "message": "Mettre à jour"
+  },
+  "majNouveautes": {
+    "message": "Nouveautés"
+  },
+  "majEtape1": {
+    "message": "Le fichier $1 arrive dans vos téléchargements."
+  },
+  "majEtape2": {
+    "message": "Décompressez-le dans le dossier de Tamis, en remplaçant les fichiers. Ce dossier est indiqué sur la carte Tamis de la page des extensions (« Chargée depuis »)."
+  },
+  "majEtape3": {
+    "message": "Cliquez sur « Recharger Tamis »."
+  },
+  "majRecharger": {
+    "message": "Recharger Tamis"
+  },
+  "majErreur": {
+    "message": "Le téléchargement n’a pas pu démarrer. Utilisez le lien « Nouveautés » pour télécharger le fichier."
+  },
+  "majReglage": {
+    "message": "Mises à jour"
+  },
+  "avisVersion": {
+    "message": "Me prévenir des nouvelles versions"
+  },
+  "avisVersionAide": {
+    "message": "Version installée : $1. Une fois par jour au plus, Tamis demande à GitHub le numéro de la dernière version publiée ; rien d’autre n’est envoyé."
+  },
+  "manuel_sauvegarde_3": {
+    "message": "Nouvelle version : une pastille ↑ apparaît sur l’icône. Dans la fenêtre de Tamis, cliquez sur « Mettre à jour », décompressez le fichier dans le dossier de Tamis en remplaçant les fichiers, puis cliquez sur « Recharger Tamis ». Les réglages sont conservés. L’avis se coupe dans Réglages → Mises à jour."
   }
 }

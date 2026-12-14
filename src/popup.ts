@@ -6,6 +6,7 @@ import type { EtatPage, MessagePage, Role } from './content'
 import { t, traduirePage } from './i18n'
 import { icone } from './icones'
 import { ecrireReglages, lireReglages } from './stockage'
+import { verifierVersion, versionDisponible } from './maj'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
@@ -245,6 +246,47 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-page]')) {
   b.addEventListener('click', () => void chrome.tabs.create({ url: chrome.runtime.getURL(`options.html#${b.dataset.page}`) }))
 }
 
+const maj = {
+  bloc: $('maj'),
+  titre: $('maj-titre'),
+  telecharger: $<HTMLButtonElement>('maj-telecharger'),
+  nouveautes: $<HTMLAnchorElement>('maj-nouveautes'),
+  etapes: $<HTMLOListElement>('maj-etapes'),
+  etape1: $('maj-etape-1'),
+  recharger: $<HTMLButtonElement>('maj-recharger'),
+  erreur: $('maj-erreur'),
+}
+
+/** Carte « nouvelle version » : rien n'est téléchargé sans un clic (14/12/2026). */
+async function afficherMaj(): Promise<void> {
+  const d = reglages.avisVersion ? await versionDisponible() : null
+  maj.bloc.hidden = !d
+  if (!d) return
+  maj.titre.textContent = t('versionDisponible', d.version)
+  maj.nouveautes.href = d.page
+  maj.etape1.textContent = t('majEtape1', `Tamis-${d.version}.zip`)
+  maj.telecharger.onclick = async () => {
+    maj.erreur.textContent = ''
+    try {
+      const id = await chrome.downloads.download({ url: d.zip, filename: `Tamis-${d.version}.zip`, conflictAction: 'overwrite' })
+      maj.etapes.hidden = maj.recharger.hidden = false
+      maj.recharger.focus()
+      // Le dossier des téléchargements s'ouvre sur le fichier dès qu'il est arrivé.
+      const fini = (delta: chrome.downloads.DownloadDelta): void => {
+        if (delta.id !== id || delta.state?.current !== 'complete') return
+        chrome.downloads.onChanged.removeListener(fini)
+        chrome.downloads.show(id)
+      }
+      chrome.downloads.onChanged.addListener(fini)
+    } catch {
+      maj.erreur.textContent = t('majErreur')
+    }
+  }
+}
+
+// Recharge Tamis depuis son dossier : la nouvelle version prend effet, les réglages restent.
+maj.recharger.addEventListener('click', () => chrome.runtime.reload())
+
 async function init(): Promise<void> {
   traduirePage()
   ;[onglet] = await chrome.tabs.query({ active: true, currentWindow: true })
@@ -252,6 +294,9 @@ async function init(): Promise<void> {
   domaine = url && /^https?:$/.test(url.protocol) ? normaliserDomaine(url.hostname) : null
   reglages = await lireReglages()
   await afficher()
+  await afficherMaj()
+  // Vérification au plus une fois par jour : la carte apparaît si une version vient de sortir.
+  void verifierVersion().then(afficherMaj, () => undefined)
 }
 
 void init()

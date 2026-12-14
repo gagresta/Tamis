@@ -297,6 +297,8 @@ function cocher(nom: string, valeur: string): void {
 function afficher(): void {
   $('pause').setAttribute('aria-checked', String(reglages.pause))
   $<HTMLInputElement>('trier').checked = reglages.trier
+  $<HTMLInputElement>('avis-version').checked = reglages.avisVersion
+  $('aide-version').textContent = t('avisVersionAide', chrome.runtime.getManifest().version)
   for (const l of ['sites', 'bloques', 'preferes', 'separateurs', 'ignores'] as const) afficherPuces(l)
   afficherExceptions()
   cocher('effet', reglages.effet satisfies Effet)
@@ -427,6 +429,8 @@ async function init(): Promise<void> {
   $('exporter').addEventListener('click', exporterReglages)
   const trier = $<HTMLInputElement>('trier')
   trier.addEventListener('change', () => void enregistrer({ ...reglages, trier: trier.checked }))
+  const avis = $<HTMLInputElement>('avis-version')
+  avis.addEventListener('change', () => void enregistrer({ ...reglages, avisVersion: avis.checked }))
   brancherImport()
   $('pause').addEventListener('click', () => void enregistrer({ ...reglages, pause: !reglages.pause }))
   reglages = await lireReglages()

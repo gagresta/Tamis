@@ -3,17 +3,39 @@
   "name": "__MSG_nom__",
   "description": "__MSG_description__",
   "version": "0.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyW23zUE3K5Uiu7P9+LsRyoxk7vK/bs8IktJ5SlvB63ib2V+S4RI1AB8Q7QP8BiPSnAdIeK5+nhfVfzXDECwgY+khx7dArXSJU5vNgQ7KCBP40++i6hOGt7I41qqcw6px0MIPLdTs6sWndaxGazqsoM7/tZwjy29iSve+mmh7b2v1l/ZXLYgsutvCPU2hdiM0YNPLkgOdcYIfuvlA5hc/uEntZy7rnnnJXwiVc3rHFvBW5wf9hZjpVQtgaZMmh+p0cKqqRJaNLCDB+bty10k2JRBctfnDpcffQMZ+gsKgAVU7Z2+p11BEScnElPaSD7msu522JdnU5dtNvoPz3mO29wIDAQAB",
   "default_locale": "fr",
   "homepage_url": "https://github.com/gagresta/Tamis",
   "minimum_chrome_version": "116",
-  "icons": { "16": "icons/icone-16.png", "32": "icons/icone-32.png", "48": "icons/icone-48.png", "128": "icons/icone-128.png" },
+  "icons": {
+    "16": "icons/icone-16.png",
+    "32": "icons/icone-32.png",
+    "48": "icons/icone-48.png",
+    "128": "icons/icone-128.png"
+  },
   "action": {
     "default_title": "__MSG_nom__",
     "default_popup": "popup.html",
-    "default_icon": { "16": "icons/icone-16.png", "32": "icons/icone-32.png" }
+    "default_icon": {
+      "16": "icons/icone-16.png",
+      "32": "icons/icone-32.png"
+    }
   },
-  "options_ui": { "page": "options.html", "open_in_tab": true },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage", "scripting", "contextMenus", "activeTab"],
-  "optional_host_permissions": ["*://*/*"]
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "contextMenus",
+    "activeTab",
+    "downloads"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ]
 }

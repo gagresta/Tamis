@@ -20,6 +20,8 @@ export interface Reglages {
   effet: Effet
   /** Classer les lignes du meilleur au moins bon (ordre d'affichage seulement). */
   trier: boolean
+  /** Prévenir quand une nouvelle version est publiée (14/12/2026). */
+  avisVersion: boolean
   /** Domaines où Tamis agit (sous-domaines compris), sans « www. ». */
   sites: string[]
   /** Mots qui écartent (ou cachent) une ligne, avec leurs exceptions. */
@@ -59,6 +61,7 @@ export const DEFAUTS: Readonly<Reglages> = Object.freeze({
   pause: false,
   effet: 'marquer',
   trier: true,
+  avisVersion: true,
   sites: [],
   bloques: ['CAM', 'HDCAM', 'TS', 'TELESYNC', 'TC'].map((mot) => ({ mot, sauf: [] })),
   preferes: [],
@@ -233,6 +236,7 @@ export function nettoyer(brut: unknown): Reglages {
     // « barrer » (versions 0.1 et 0.2) devient « marquer » : le trait gênait la lecture.
     effet: b.effet === 'cacher' ? 'cacher' : 'marquer',
     trier: b.trier !== false,
+    avisVersion: b.avisVersion !== false,
     sites: listeSites(b.sites),
     bloques,
     // Un mot n'est que dans une liste (14/12/2026) : en cas de doute, l'interdit gagne.
