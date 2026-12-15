@@ -44,7 +44,7 @@ pnpm check      # tout vérifier
 pnpm watch      # reconstruire à chaque changement
 ```
 
-Chargez ensuite le dossier `dist` comme extension non empaquetée (voir le README).
+Chargez ensuite le dossier `extension` comme extension non empaquetée (voir le README).
 
 ---
 

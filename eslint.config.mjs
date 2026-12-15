@@ -5,7 +5,7 @@ const navigateur = { chrome: 'readonly', window: 'readonly', document: 'readonly
 const node = { process: 'readonly', Buffer: 'readonly', URL: 'readonly', console: 'readonly' }
 
 export default tseslint.config(
-  { ignores: ['dist/', 'node_modules/'] },
+  { ignores: ['extension/', 'node_modules/'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   { languageOptions: { globals: navigateur } },
